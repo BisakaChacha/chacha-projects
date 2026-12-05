@@ -1,58 +1,33 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Chacha Projects</title><style>
-*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#29291f;font:16px/1.6 system-ui,sans-serif}a{color:#45542b;text-decoration:none}a:hover{text-decoration:underline}header{border-bottom:1px solid #dcd8c9;background:#faf7ef}nav,main,footer{max-width:1200px;margin:auto;padding:22px 32px}nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}nav .brand{font:bold 29px Georgia;color:#29291f;margin-right:auto;line-height:1.1}small,.eyebrow{font:700 11px system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#805332}h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:normal;margin:0 0 16px}h1{font-size:clamp(38px,5vw,64px);letter-spacing:-1.8px}h2{font-size:32px}h3{font-size:23px}p{margin:0 0 16px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:35px 0}.hero img{width:100%;height:320px;object-fit:cover;border-radius:5px}.button,button{display:inline-block;background:#48572e;color:white;border:0;padding:12px 20px;border-radius:4px;font:inherit;cursor:pointer}.section{border-top:1px solid #dcd8c9;padding:30px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.three{grid-template-columns:repeat(3,1fr)}.tile img{width:100%;height:145px;object-fit:cover;border-radius:5px}.tile h3{margin:8px 0}.tile{color:inherit}.questions{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.questions a{padding:14px 0;border-bottom:1px solid #ded9cb;display:flex;justify-content:space-between}.layout{display:grid;grid-template-columns:2.4fr 1fr;gap:26px}.panel{background:#eeeadd;padding:22px;border-radius:6px;margin-bottom:20px}.olive{background:#48572e;color:#fff}.olive a{color:white}.feature{display:grid;grid-template-columns:1fr 1.5fr;gap:20px}.feature img{width:100%;border-radius:5px}.newsletter{background:#eae6d8;padding:25px;display:flex;align-items:center;gap:25px;flex-wrap:wrap}input,textarea{font:inherit;padding:12px;border:1px solid #bcb9a8;border-radius:4px;background:#fffdf8;max-width:100%}footer{font-size:13px;border-top:1px solid #dcd8c9}.muted{color:#69695d;font-size:14px}.crumb{font-size:13px;margin-bottom:22px}.article{max-width:720px;margin:auto}.article img{width:100%;max-height:340px;object-fit:cover}.search{display:flex;gap:8px;margin:20px 0}.search input{flex:1;min-width:0}@media(max-width:760px){nav,main,footer{padding:16px}.hero,.layout,.feature{grid-template-columns:1fr}.grid,.three,.questions{grid-template-columns:1fr 1fr}.hero img{height:230px}nav{gap:12px}.tile img{height:110px}}@media(max-width:420px){.questions,.three{grid-template-columns:1fr}}
-.video-player{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:5px;background:#29291f;margin:0 0 12px}.tile img.video-thumbnail{height:auto;aspect-ratio:16/9}
-</style><header><nav><a class="brand" href="#home">The Chacha Projects<br><small>Bridging generations</small></a><a href="#questions">Explore by question</a><a href="#conversations">Conversations</a><a href="#journal">Journal</a><a href="#resources">Resources</a><a href="#story">Our story</a><a href="#involved">Get involved</a></nav></header><main id="app"></main><footer>The Chacha Projects · Educational prototype · <a href="#home">Home</a> · <a href="#involved">Contact & newsletter</a><p>Educational reflections, not clinical therapy. Sample content and imagery for review.</p></footer><script>
-const people=[['adult','Adult child','My parents don’t understand me'],['father','Father','My child has become distant'],['mother','Mother','How can I reconnect with my child?'],['couple','Couple','We keep repeating family patterns']];
-const qs=[
-  ['distance','Why don’t my children talk to me?','Explore emotional distance, listening and trust.','silence'],
-  ['hurt','Why do my parents hurt me?','Consider the impact of hurt in families.','hurt'],
-  ['healing','How do we begin healing as a family?','Explore how honesty can help families begin to heal.','healing'],
-  ['control','Am I controlling my children too much?','Explore how love and control can become tangled.','control'],
-  ['difficult','How do I start a difficult conversation?','Consider how to open up a conversation your family has been avoiding.','avoid'],
-  ['understand','Why don’t my parents understand me?','Explore being heard and expressing your needs.','fear'],
-  ['expectations','How do I stop living to please my parents?','Reflect on parental expectations and making your own choices.','start-over'],
-  ['apology','How do I apologize to my child?','Take responsibility without demanding forgiveness.'],
-  ['trust','How can I rebuild trust?','Consider small, consistent steps and respect boundaries.'],
-  ['patterns','How do we stop repeating family patterns?','Notice inherited expectations and responses.'],
-  ['boundaries','How do I set healthy boundaries?','Explore limits that protect your wellbeing.']
-];
-const items=[
-  ['silence','Conversation','Why Children Stop Talking to Their Fathers',null,'distance trust understand','A father and son explore control, fear and emotional distance.','WJKjfy626wM'],
-  ['pull','Article','Why Adult Children Pull Away','article1','distance trust','Consider what may lie beneath the silence.'],
-  ['needed','Personal reflection','What I Needed From My Parents','article2','understand distance boundaries','A child’s perspective on being heard.'],
-  ['repair','Article','The Apology That Opens a Door','article3','apology trust','What taking responsibility can look like.'],
-  ['guide','Practical guide','Before You Talk to Your Adult Child','reflection','distance apology trust boundaries','Prepare for a conversation without pressure.'],
-  ['reflect','Reflection exercise','Recognising Inherited Patterns','reflection','patterns understand boundaries','Consider what you learned about love and conflict.'],
-  ['hurt','Conversation','Why Parents Hurt the Children They Love',null,'hurt patterns','Explore how parents can hurt their children even when they love them.','-eA1R4EgD6w'],
-  ['healing','Conversation','Healing Begins With the Truth',null,'healing trust hurt','A father and son talk about facing pain as part of healing.','1nzvbq_Dom4'],
-  ['control','Conversation','When Love Becomes Control',null,'control boundaries patterns','A father and son discuss how control can show up in parenting.','v7kb3hTj3hQ'],
-  ['avoid','Conversation','How to Have the Conversation Your Family Keeps Avoiding',null,'difficult healing apology trust','Explore how families can begin difficult conversations.','oWrNj83PrjQ'],
-  ['fear','Conversation','What We Don’t Understand About Raising Children',null,'understand patterns','A father and son share different perspectives on raising children.','mX0aiWTBsjM'],
-  ['start-over','Conversation','I Quit My Job to Start Over',null,'expectations understand boundaries','A son asks his father if changing direction disappointed him.','U0WBRoWFYhw']
-];
-const channel='https://www.youtube.com/@familytherapypodcast';
-const player=([,,title,,,,video])=>`<iframe class="video-player" src="https://www.youtube-nocookie.com/embed/${video}?playsinline=1" title="${title}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=${video}">Watch on YouTube ↗</a></p>`;
-const thumbnail=([,,,image,,,video])=>video?`<img class="video-thumbnail" src="https://i.ytimg.com/vi/${video}/mqdefault.jpg" alt="" loading="lazy">`:`<img src="${image}.jpg" alt="Illustrative photograph">`;
-const link=(id,t)=>`<a href="#${id}">${t} <span>→</span></a>`;
-const cards=(arr)=>`<div class="grid three">${arr.map(i=>`<a class="tile" href="#item/${i[0]}">${thumbnail(i)}<small>${i[1]}</small><h3>${i[2]}</h3><p>${i[5]}</p><span style="color:#48572e">${i[6]?'Watch':'Explore'} →</span></a>`).join('')}</div>`;
-const questions=(arr=qs)=>`<div class="questions">${arr.map(q=>link('topic/'+q[0],q[1])).join('')}</div>`;
-const perspectives=()=>`<div class="grid">${people.map(p=>`<a class="tile" href="#person/${p[0]}"><img src="${p[0]}.jpg" alt="Illustrative portrait"><h3>${p[1]}</h3><p>${p[2]} →</p></a>`).join('')}</div>`;
-const news=()=>`<div class="newsletter"><div><h2>Join the conversation</h2><p>Thoughtful reflections and practical resources.</p></div><form onsubmit="event.preventDefault();this.querySelector('output').textContent='Preview only — no email was sent or stored.'"><input type="email" required placeholder="Your email address" aria-label="Email"><button>Subscribe</button><output class="muted" style="display:block"></output></form></div>`;
-const section=(t,c)=>`<section class="section"><h2>${t}</h2>${c}</section>`;
-const crumb=(t)=>`<div class="crumb"><a href="#home">Home</a> / ${t}</div>`;
-function render(){let [page,id]=(location.hash.slice(1)||'home').split('/');let html='';if(page==='home'){html=`<div class="hero"><div><small>Family · Understanding · Connection</small><h1>Every family has a story. Some conversations can change it.</h1><p>A space for honest conversations, fresh perspectives and practical resources for families.</p><a class="button" href="#questions">Find the conversation you need</a></div><img src="hero.jpg" alt="Illustrative father and son conversation"></div>${section('What are you navigating?',questions())}${section('Explore by perspective',perspectives())}${section('Latest conversations and reflections',cards(items.slice(0,3)))}${section('Practical resources',cards(items.slice(4,6)))}${news()}`}
-else if(page==='questions'){html=crumb('Explore')+'<h1>Start with what you’re facing.</h1><p>Find a question that speaks to your experience.</p><div class="search"><input id="search" placeholder="Search questions" aria-label="Search questions"><button onclick="filter()">Search</button></div><div id="results">'+questions()+'</div>'+section('Explore by perspective',perspectives())}
-else if(page==='topic'){const [topicId,question,description,episode]=qs.find(q=>q[0]===id)||qs[0];
-const related=items.filter(item=>item[4].split(' ').includes(topicId));
-const featured=items.find(item=>item[0]===episode)||related[0];
-const more=related.filter(item=>item!==featured);
-const intro=`<p>${description} Family relationships are complex, and understanding another person’s experience can be a useful starting point.</p>`;
-const feature=featured[6]
-  ? `${intro}<h2>${featured[2]}</h2>${player(featured)}`
-  : `<div class="feature">${intro}<a href="#item/${featured[0]}">${thumbnail(featured)}<h3>${featured[2]}</h3></a></div>`;
-html=crumb('Resources / '+question)+`<div class="layout"><div><h1>${question}</h1>${feature}${more.length?section('More to explore on this topic',cards(more)):''}</div><aside><div class="panel"><small>Explore by perspective</small>${people.map(p=>`<p>${link('person/'+p[0],p[1])}</p>`).join('')}</div><div class="panel olive"><small style="color:#e5d8bd">Practical guide</small><h2>Before you reach out</h2><p>Reflect before beginning a difficult conversation.</p>${link('item/guide','Explore the guide')}</div></aside></div>${section('Try this: a practical exercise','<div class="panel"><h3>Three questions to consider</h3><p>What might the other person be feeling? What part have I played? What can I say without blame or pressure?</p></div>')}${section('Related questions',questions(qs.filter(q=>q[0]!==topicId)))}${news()}`}
-else if(page==='person'){let p=people.find(x=>x[0]===id)||people[0];let ids={adult:['understand','boundaries','patterns'],father:['distance','apology','trust'],mother:['distance','trust','boundaries'],couple:['patterns','trust','boundaries']}[p[0]];html=crumb(p[1])+`<div class="hero"><div><small>Explore by perspective</small><h1>${p[1]}</h1><p>${p[2]} — explore questions and resources from your perspective.</p></div><img src="${p[0]}.jpg" alt="Illustrative portrait"></div>${section('Questions you may be exploring',questions(qs.filter(q=>ids.includes(q[0]))))}${section('Recommended resources',cards(items.filter(i=>ids.some(x=>i[4].split(' ').includes(x)))))}${news()}`}
-else if(page==='item'){let i=items.find(x=>x[0]===id)||items[0];html=crumb(i[1])+`<div class="article"><small>${i[6]?'Family Therapy Podcast':i[1]+' · Sample content'}</small><h1>${i[2]}</h1>${i[6]?player(i):thumbnail(i)}<p>${i[5]}</p><h2>A starting point</h2><p>Consider how expectations, fear and past experiences influence the way we listen to each other. A conversation is an invitation, not an obligation. Respect the other person’s readiness and boundaries.</p>${i[1]==='Conversation'?'':i[0]==='guide'?'<h2>Before you begin</h2><p>Write down what you want to understand, acknowledge your part without excuses, and ask whether the other person is willing to talk.</p><a class="button" href="guide.txt" download>Download sample guide</a>':'<h2>Reflect</h2><p>What did I learn about communication growing up? What could I do differently today?</p>'}${section('Explore related questions',questions(qs.filter(q=>i[4].split(' ').includes(q[0]))))}</div>`}
-else if(['conversations','journal','resources'].includes(page)){let names={conversations:'Conversations',journal:'The Journal',resources:'Practical resources'};html=crumb(names[page])+`<h1>${names[page]}</h1><p>Explore the stories, ideas and tools behind The Chacha Projects.</p>`+cards(items.filter(i=>page==='conversations'?i[1]==='Conversation':page==='journal'?['Article','Personal reflection'].includes(i[1]):['Practical guide','Reflection exercise'].includes(i[1])))+(page==='conversations'?`<p><a href="${channel}">Visit the YouTube channel →</a></p>`:'')+section('Explore by question',questions())}
-else if(page==='story'){html=crumb('Our story')+`<div class="hero"><div><h1>Two generations. Two perspectives.</h1><p>The Chacha Projects grows out of conversations between a father and son about parenting, inherited expectations and the possibility of understanding one another.</p><p>Our aim is to create room for different perspectives, not to prescribe a single answer for every family.</p></div><img src="hero.jpg" alt="Illustrative father and son"></div>${section('Explore our conversations',cards(items.filter(i=>i[1]==='Conversation')))}`}
-else{html=crumb('Get involved')+'<h1>Get involved</h1><p>Speaking invitations, partnerships and thoughtful family conversations.</p><div class="panel"><h2>Invite us to speak</h2><p>Explore intergenerational understanding, parenting expectations and communication with your school or organization.</p><form onsubmit="event.preventDefault();this.querySelector(\'output\').textContent=\'Preview only — message not sent.\'"><p><input required placeholder="Your name" aria-label="Name"></p><p><input required type="email" placeholder="Email" aria-label="Email"></p><p><textarea required placeholder="Tell us about your invitation" aria-label="Invitation"></textarea></p><button>Send inquiry</button><output></output></form></div>'+news()};document.getElementById('app').innerHTML=html;window.scrollTo(0,0)}function filter(){let s=document.getElementById('search').value.toLowerCase();let a=qs.filter(q=>q.join(' ').toLowerCase().includes(s));document.getElementById('results').innerHTML=a.length?questions(a):'<p>No matching sample questions. Try trust, child or family.</p>'}window.addEventListener('hashchange',render);render();</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore questions, conversations and practical resources for family relationships.">
+  <title>The Chacha Project</title>
+  <link rel="stylesheet" href="editorial.css">
+  <script src="editorial-data.js" defer></script>
+  <script src="editorial.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="#home">The Chacha Project<small>Bridging generations</small></a>
+      <a href="#questions">Explore by question</a>
+      <a href="#conversations">Conversations</a>
+      <a href="#journal">Journal</a>
+      <a href="#resources">Resources</a>
+      <a href="#story">Our story</a>
+      <a href="#involved">Get involved</a>
+    </nav>
+  </header>
+  <main id="app" tabindex="-1">
+    <noscript>Enable JavaScript to browse questions, conversations and resources.</noscript>
+  </main>
+  <footer>
+    <p>The Chacha Project · <a href="#home">Home</a> · <a href="#involved">Get involved</a></p>
+    <p>Educational reflections for families. Research readings include sources and their limits.</p>
+  </footer>
+</body>
+</html>
