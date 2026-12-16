@@ -24,6 +24,7 @@ const inPath = (world, person) => !person || worldIdsFor(person).includes(world.
 const forRole = (route, person) => '#' + route + (person ? '?for=' + person.id : '');
 const worldById = new Map(allWorlds.map(world => [world.id, world]));
 const episodeById = new Map(episodes.map(episode => [episode.id, episode]));
+const storyById = new Map(podcastStories.map(story => [story.id, story]));
 const worldByEpisode = new Map(editorialWorlds.filter(world => world.episode).map(world => [world.episode, world]));
 const library = allWorlds.flatMap(world => world.sections.flatMap(section => section.resources.map(resource => ({
   ...resource, world, type: section.type
@@ -55,18 +56,41 @@ function worldList(worlds, person) {
 
 function resourceCard(world, type, entry, person) {
   const url = forRole('resource/' + world.id + '/' + entry.id, person);
+  const adapted = podcastResourceRewrites[entry.id];
   return '<article class="resource-card">' +
     (entry.image ? '<img class="portrait" src="' + entry.image + '" alt="" loading="lazy">' : '') +
     tag(formats[type][0]) + '<h3><a href="' + url + '">' + entry.title + '</a></h3>' +
-    (entry.quote ? '<blockquote><p>“' + entry.quote + '”</p><cite>Illustrative perspective</cite></blockquote>' : '') +
-    '<p>' + entry.summary + '</p></article>';
+    (entry.quote && !adapted ? '<blockquote><p>“' + entry.quote + '”</p><cite>Illustrative perspective</cite></blockquote>' : '') +
+    '<p>' + (adapted?.summary || entry.summary) + '</p></article>';
 }
+
+function timeLabel(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  return minutes + ':' + String(totalSeconds % 60).padStart(2, '0');
+}
+
+function watchMoments(keys, includeEpisode = true) {
+  return '<ul class="watch-moments">' + keys.map(key => {
+    const [episodeId, seconds, label, description] = podcastMoments[key];
+    const episode = episodeById.get(episodeId);
+    return '<li><a href="https://www.youtube.com/watch?v=' + episode.videoId + '&amp;t=' + seconds + 's">' +
+      '<span class="moment-time">' + timeLabel(seconds) + '</span> ' + label +
+      '</a>' + (includeEpisode ? '<span class="moment-episode">' + episode.title + '</span>' : '') +
+      '<p>' + description + '</p></li>';
+  }).join('') + '</ul>';
+}
+
+function podcastAside(heading, note, keys) {
+  return '<aside class="podcast-aside"><h2>' + heading + '</h2>' + (note ? '<p>' + note + '</p>' : '') + watchMoments(keys) + '</aside>';
+}
+
+const episodeSummary = episode => podcastEpisodes[episode.id][0];
 
 function episodeCard(episode, person) {
   const world = worldByEpisode.get(episode.id);
   return '<article class="episode-card"><a href="' + forRole('item/' + episode.id, person) + '">' +
     '<img class="episode-thumbnail" src="https://i.ytimg.com/vi/' + episode.videoId + '/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">' +
-    tag(world.theme) + '<h3>' + episode.title + '</h3></a><p>' + episode.summary + '</p></article>';
+    tag(world.theme) + '<h3>' + episode.title + '</h3></a><p>' + episodeSummary(episode) + '</p></article>';
 }
 
 function episodePlayer(episode) {
@@ -108,6 +132,8 @@ function homePage() {
     area('Choose a perspective', perspectiveCards()) +
     area('What are you navigating?', worldList(editorialWorlds.slice(0, 6)) + '<p class="library-link">' + worldsLink + '</p>') +
     area('Find a resource', formatLinks()) +
+    area('From the Journal', grid(podcastStories.slice(0, 3).map(story => storyCard(story)), 'three') +
+      '<p class="library-link"><a href="#journal">Explore the Journal</a></p>') +
     area('From the podcast', grid(episodes.slice(0, 3).map(episode => episodeCard(episode)), 'three'));
 }
 
@@ -135,12 +161,16 @@ function topicPage(world, person) {
   const first = next.resources[0];
   const curated = world.related.map(id => worldById.get(id)).filter(related => inPath(related, person));
   const related = curated.length || !person ? curated : worldsFor(person).filter(other => other !== world).slice(0, 3);
+  const [podcastNote, moments] = podcastTopics[world.id];
+  const stories = podcastStories.filter(story => story.worlds.includes(world.id) && (!person || story.audiences.includes(person.id)));
   return crumb(person ? personLink(person) : worldsLink, world.theme) +
     '<div class="world-hero"><div>' + pageIntro(world.theme, world.question, world.intro) +
     '<div class="topic-next"><strong>Try this first</strong><p>' + first.summary + '</p><a class="button" href="' +
       forRole('resource/' + world.id + '/' + first.id, person) + '">' + first.title + '</a></div></div>' + jumpLinks + '</div>' +
+    podcastAside('From the podcast', podcastNote, moments) +
     '<div class="world-sections">' + world.sections.map(group => topicSection(world, group, person)).join('') + '</div>' +
     (world.closing ? '<p class="closing-note">' + world.closing + '</p>' : '') +
+    (stories.length ? area('Read more in the Journal', grid(stories.map(story => storyCard(story, person)), 'three')) : '') +
     (related.length ? area('What to explore next', worldList(related, person)) : '');
 }
 
@@ -151,7 +181,7 @@ function topicSection(world, group, person) {
   if (group.type === 'episode') {
     const episode = episodeById.get(world.episode);
     return opening + '<div class="world-video"><div><h3><a href="' + forRole('item/' + episode.id, person) + '">' + episode.title + '</a></h3><p>' +
-      episode.summary + '</p></div><div>' + episodePlayer(episode) + '</div></div></section>';
+      episodeSummary(episode) + '</p></div><div>' + episodePlayer(episode) + '</div></div></section>';
   }
   if (group.type === 'starter') {
     const entry = group.resources[0];
@@ -192,6 +222,8 @@ function scenarioMarkup(scenario) {
 
 function resourcePage(entry, person) {
   const { world, type } = entry;
+  const adapted = podcastResourceRewrites[entry.id];
+  const note = podcastResourceNotes[entry.id];
   let activity = '';
   if (entry.prompts) activity = reflectionForm(entry);
   if (entry.steps) activity = '<ol class="steps">' + entry.steps.map(([heading, instruction]) => '<li><h2>' +
@@ -204,10 +236,13 @@ function resourcePage(entry, person) {
     entry.limitation + '</p><h3>Sources</h3><ul class="sources">' + entry.references.map(([label, href]) =>
       '<li><a href="' + href + '">' + label + '</a></li>').join('') + '</ul></div>';
   const visual = entry.image ? '<img class="article-image" src="' + entry.image + '" alt="Illustrative portrait">' : '';
-  const quote = entry.quote ? '<blockquote class="featured-quote"><p>“' + entry.quote + '”</p><cite>Illustrative perspective, not an interview quotation</cite></blockquote>' : '';
+  const quote = entry.quote && !adapted ? '<blockquote class="featured-quote"><p>“' + entry.quote + '”</p><cite>Illustrative perspective, not an interview quotation</cite></blockquote>' : '';
+  const podcast = adapted ? podcastAside('Watch the moments behind this piece', '', adapted.moments)
+    : note ? podcastAside('From the podcast', note[0], [note[1]]) : '';
   return crumb(person ? personLink(person) : resourcesLink, topicLink(world, person), formats[type][0]) +
-    '<article class="reading">' + pageIntro(formats[type][0], entry.title, [entry.summary]) + visual + quote +
-    '<div class="reading-body">' + paragraphs(entry.body) + activity + (entry.takeaway ? '<p class="closing-note">' + entry.takeaway + '</p>' : '') + '</div>' +
+    '<article class="reading">' + pageIntro(adapted ? 'Perspective from the podcast' : formats[type][0], entry.title, [adapted?.summary || entry.summary]) + visual + quote +
+    '<div class="reading-body">' + paragraphs(adapted?.body || entry.body) + (type === 'research' ? activity + podcast : podcast + activity) +
+    (entry.takeaway ? '<p class="closing-note">' + entry.takeaway + '</p>' : '') + '</div>' +
     '<div class="resource-footer"><a href="' + forRole('topic/' + world.id + '/' + type, person) + '">Back to ' + world.theme.toLowerCase() +
     '</a> · <a href="' + forRole('resources', person) + '">Browse the library</a></div></article>';
 }
@@ -222,9 +257,10 @@ function conversationsPage(person) {
 
 function episodePage(episode, person) {
   const world = worldByEpisode.get(episode.id);
+  const [, moments] = podcastEpisodes[episode.id];
   return crumb('<a href="' + forRole('conversations', person) + '">Conversations</a>', world.theme) +
-    '<article class="reading">' + pageIntro('Family Therapy Podcast', episode.title, [episode.summary]) + episodePlayer(episode) +
-    area('Keep exploring', worldList([world], person)) + '</article>';
+    '<article class="reading">' + pageIntro('Family Therapy Podcast', episode.title, [episodeSummary(episode)]) + episodePlayer(episode) +
+    area('Watch by moment', watchMoments(moments, false)) + area('Keep exploring', worldList([world], person)) + '</article>';
 }
 
 function perspectivePage(person) {
@@ -246,11 +282,36 @@ function perspectivesPage() {
   ]) + perspectiveCards() + '<p class="library-link">' + worldsLink + '</p>';
 }
 
+function storyCard(story, person) {
+  return '<article class="resource-card">' + tag(story.voice) + '<h3><a href="' + forRole('journal/' + story.id, person) + '">' +
+    story.title + '</a></h3><p>' + story.summary + '</p></article>';
+}
+
 function journalPage(person) {
-  const readings = library.filter(entry => inPath(entry.world, person) && (entry.type === 'perspective' || entry.type === 'research'));
-  return crumb('Journal') + pageIntro('The Journal', 'Stories, perspectives and research', [
-    'Read different accounts of family life, alongside careful summaries of what researchers have studied.'
-  ]) + roleChooser(person, 'journal') + grid(readings.map(entry => resourceCard(entry.world, entry.type, entry, person)), 'three');
+  const stories = podcastStories.filter(story => !person || story.audiences.includes(person.id));
+  const readings = library.filter(entry => inPath(entry.world, person));
+  const lead = readings.filter(entry => ['parent-perspective', 'child-perspective'].includes(entry.id));
+  const cards = type => readings.filter(entry => entry.type === type)
+    .filter(entry => !lead.includes(entry))
+    .map(entry => resourceCard(entry.world, entry.type, entry, person));
+  const perspectives = cards('perspective');
+  const research = cards('research');
+  return crumb('Journal') + pageIntro('The Journal', 'What we’re learning from our conversations', [
+    'Essays adapted from George Chacha and his son’s Family Therapy Podcast conversations. Follow the time links to hear the exchanges that informed each piece.'
+  ]) + roleChooser(person, 'journal') +
+    (lead.length ? area('Two sides of the same relationship', grid(lead.map(entry => resourceCard(entry.world, entry.type, entry, person)), 'two')) : '') +
+    area('Essays from the podcast', grid(stories.map(story => storyCard(story, person)), 'three')) +
+    (perspectives.length ? area('More perspectives', grid(perspectives, 'three')) : '') +
+    (research.length ? area('Research readings', grid(research, 'three')) : '');
+}
+
+function journalStoryPage(story, person) {
+  const worlds = story.worlds.map(id => worldById.get(id)).filter(world => inPath(world, person));
+  return crumb('<a href="' + forRole('journal', person) + '">Journal</a>', story.title) +
+    '<article class="reading">' + pageIntro(story.voice, story.title, [story.summary]) +
+    '<p class="muted">Adapted from the Family Therapy Podcast by The Chacha Project.</p>' +
+    '<div class="reading-body">' + paragraphs(story.body) + podcastAside('Watch the moments behind this essay', '', story.moments) + '</div>' +
+    (worlds.length ? area('Find a practical next step', worldList(worlds, person)) : '') + '</article>';
 }
 
 function storyPage() {
@@ -287,7 +348,7 @@ function filterResources(person) {
   const world = document.getElementById('resource-world').value;
   const query = normalise(document.getElementById('resource-search').value);
   const filtered = library.filter(entry => inPath(entry.world, person) && (!type || type === entry.type) && (!world || world === entry.world.id) &&
-    matches(query, [entry.title, entry.summary, entry.world.question, entry.world.theme, formats[entry.type][0]]));
+    matches(query, [entry.title, podcastResourceRewrites[entry.id]?.summary || entry.summary, entry.world.question, entry.world.theme, formats[entry.type][0]]));
   document.getElementById('resource-results').innerHTML = filtered.length
     ? grid(filtered.map(entry => resourceCard(entry.world, entry.type, entry, person)), 'three')
     : '<p>No matching resources. Try changing a filter or searching for fewer words.</p>';
@@ -328,11 +389,13 @@ function render(navigate = false) {
   const [path, search] = (location.hash.slice(1) || 'home').split('?');
   const [page, id, detail] = path.split('/');
   const world = worldById.get(id);
+  const story = page === 'journal' ? storyById.get(id) : undefined;
   const entry = page === 'resource' ? resourceByPath.get(id + '/' + detail)
     : page === 'item' && Object.hasOwn(legacyItems, id) ? resourceByPath.get(legacyItems[id]) : undefined;
   const ownerWorld = entry?.world || (page === 'topic' ? world : page === 'item' ? worldByEpisode.get(id) : undefined);
   const requested = personById.get(new URLSearchParams(search).get('for'));
-  const person = page === 'person' ? personById.get(id) : ownerWorld && !inPath(ownerWorld, requested) ? undefined : requested;
+  const outsidePath = (ownerWorld && !inPath(ownerWorld, requested)) || (story && requested && !story.audiences.includes(requested.id));
+  const person = page === 'person' ? personById.get(id) : outsidePath ? undefined : requested;
   let markup;
   if (entry) markup = resourcePage(entry, person);
   else if (page === 'home') markup = homePage();
@@ -343,7 +406,8 @@ function render(navigate = false) {
   else if (page === 'conversations') markup = conversationsPage(person);
   else if (page === 'item' && episodeById.has(id)) markup = episodePage(episodeById.get(id), person);
   else if (page === 'person' && person) markup = perspectivePage(person);
-  else if (page === 'journal') markup = journalPage(person);
+  else if (page === 'journal' && story) markup = journalStoryPage(story, person);
+  else if (page === 'journal' && !id) markup = journalPage(person);
   else if (page === 'story') markup = storyPage();
   else if (page === 'involved') markup = involvedPage();
   else markup = missingPage();

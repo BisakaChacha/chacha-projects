@@ -208,6 +208,21 @@ textarea { resize: vertical; }
 .topic-next { max-width: 63ch; margin: 1rem 0 1.5rem; padding: .85rem 1rem; background: var(--soft); border-left: 3px solid var(--olive); }
 .topic-next p { margin: .25rem 0 .75rem; }
 .resource-footer { margin-top: 1.5rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.podcast-aside {
+  margin: 1rem 0 1.75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-radius: 5px;
+  background: var(--soft);
+}
+.podcast-aside h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); }
+.podcast-aside > p { max-width: 70ch; }
+.watch-moments { margin: .65rem 0 0; padding: 0; list-style: none; }
+.watch-moments li { padding: .7rem 0; border-top: 1px solid var(--line); }
+.watch-moments li:last-child { padding-bottom: 0; }
+.watch-moments a { font-weight: 650; }
+.watch-moments p { margin: .2rem 0 0; max-width: 70ch; }
+.moment-time { margin-right: .3rem; font-variant-numeric: tabular-nums; }
+.moment-episode { display: block; color: var(--muted); font-size: .88rem; margin-top: .15rem; }
 
 @media (max-width: 850px) {
   .hero, .world-hero, .world-video { grid-template-columns: minmax(0, 1fr); }
