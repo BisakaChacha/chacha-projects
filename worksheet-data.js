@@ -1,7 +1,7 @@
 const worksheetPlans = {
   distance: {
     title: 'Reaching out without pressure',
-    intro: 'George remembers evenings spent correcting what his children did, when they wanted to laugh and tell stories. Think about the kind of contact your child could choose today.',
+    intro: 'When most exchanges have turned into corrections, a child may learn to share less. Think about what a conversation with you has felt like and what contact your child could freely choose today.',
     prompts: [
       'Recall one ordinary evening. What did you mean to do, and what might your child remember happening?',
       'What has your child already said about contact? Write down a limit you can respect without asking them to restate it.',
@@ -12,7 +12,7 @@ const worksheetPlans = {
   },
   hurt: {
     title: 'Name the hurt and what you need now',
-    intro: 'George reconsiders the difference between spending time with his children and spending that time checking their work. Start with one event and how you experienced it.',
+    intro: 'A parent can remember being involved while the child remembers being watched. Start with one event, how you experienced it, and what would help now.',
     prompts: [
       'Write what was said or done. Mark anything you are less certain you remember.',
       'What did you do or stop doing afterwards? What would you want a friend to take seriously if they told you the same story?',
@@ -23,7 +23,7 @@ const worksheetPlans = {
   },
   healing: {
     title: 'Check readiness for a family conversation',
-    intro: 'The hosts talk about repair taking time and revisit what children owe their parents. Decide what each person can freely agree to do now.',
+    intro: 'Repair can begin with one ordinary change. Decide what can happen now and what each person can freely agree to talk about.',
     prompts: [
       'What needs to change first: how you speak, how often you meet, or what happens when someone wants to stop?',
       'Who wants to talk, and who has not agreed? How can a person pause or decline without being pressured to explain?',
@@ -34,7 +34,7 @@ const worksheetPlans = {
   },
   control: {
     title: 'Care without deciding for them',
-    intro: 'The son describes a tree that needed tending but was over-pruned. Work out what needs your care and what belongs to your child to decide.',
+    intro: 'A young tree needs care, and too much pruning can force its growth. Work out what needs your attention and where your child can make their own decision.',
     prompts: [
       'Name one decision. What is your concrete concern, and which part comes from a hardship or expectation you carry?',
       'What part, if any, is a safety or shared-household responsibility? What can your child decide for themselves?',
@@ -45,7 +45,7 @@ const worksheetPlans = {
   },
   difficult: {
     title: 'Plan a conversation about one thing',
-    intro: 'The son asked George what providing for this family was actually like. Start with one specific experience rather than asking someone to explain the whole relationship.',
+    intro: 'Start with one specific experience rather than asking someone to explain the whole relationship. Prepare a question that leaves room for their answer.',
     prompts: [
       'What one subject are you bringing up? Write it in a sentence you would be willing for the other person to repeat back.',
       'Choose a time, a manageable length, and what you will do if either of you needs to pause.',
@@ -56,7 +56,7 @@ const worksheetPlans = {
   },
   understand: {
     title: 'Ask for the listening you need',
-    intro: 'The son describes repeated school comparisons and the meaning they carried. Practise asking someone to hear one detail of what it was like for you.',
+    intro: 'Repeated comparisons can make a child expect another judgement. Practise telling someone what you want heard and what kind of response would help.',
     prompts: [
       'Pick a moment you usually avoid explaining. What is one detail you want someone to understand?',
       'Decide whether you want listening, help with a decision, or a change in behaviour.',
@@ -67,7 +67,7 @@ const worksheetPlans = {
   },
   expectations: {
     title: 'Separate your choices from family expectations',
-    intro: 'Leaving city work for the farm meant something different to father and son. Sort the obligations, expectations and reasons behind one of your own choices.',
+    intro: 'A change of work or place can mean different things to people in the same family. Sort the obligations, expectations and reasons behind one of your own choices.',
     prompts: [
       'Name the choice. Which parts are your family’s hopes, and which commitments have you actually made?',
       'Which reasons would still matter to you if nobody approved of the decision?',
@@ -78,7 +78,7 @@ const worksheetPlans = {
   },
   apology: {
     title: 'An apology you can follow through on',
-    intro: 'The son describes the difference it makes when a parent acknowledges hurt. Use one action you can name and one change you can make.',
+    intro: 'Use an action you can name and a change the other person can see. Leave them room to decide whether to respond.',
     prompts: [
       'Start with “I” and an action verb. What did you say or do?',
       'What impact did the person tell you about? If you are unsure, write a sentence that leaves room for correction.',
@@ -89,7 +89,7 @@ const worksheetPlans = {
   },
   trust: {
     title: 'Make one commitment you can keep',
-    intro: 'The hosts describe repair as gradual. Choose one action the other person can observe, tied to the thing that damaged trust.',
+    intro: 'Choose one action the other person can observe, tied to the thing that damaged trust. Think about how you will keep it going on an ordinary day.',
     prompts: [
       'Describe what broke trust in specific terms. What kind of agreement would address it?',
       'Write down one observable action, when you will take it, and how you will remember without being reminded.',
@@ -100,7 +100,7 @@ const worksheetPlans = {
   },
   patterns: {
     title: 'Map a family pattern and try one change',
-    intro: 'The son says anger gets the lead role for him. The father identifies fears beneath his responses. Track one moment that repeats in your family.',
+    intro: 'An old response can arrive before you notice the worry beneath it. Track one moment that repeats in your family and choose a response to practise.',
     prompts: [
       'Write the cue, your response, and what happened after it. Use one event you can picture.',
       'What did that response do for you when you first learned it? What does it do in this relationship today?',
@@ -111,7 +111,7 @@ const worksheetPlans = {
   },
   boundaries: {
     title: 'Name a boundary you can keep',
-    intro: 'Father and son talk about going around a mountain when another person refuses to listen. Plan for something you can do without winning the argument.',
+    intro: 'When a parent refuses to listen, you can decide what to share or how long to stay. Plan for something you can do without winning the argument.',
     prompts: [
       'What specific subject, time or behaviour needs a limit? What matters to you about that limit?',
       'What will you do if the subject comes up again? Choose an action you can take yourself.',
@@ -122,7 +122,7 @@ const worksheetPlans = {
   },
   'adult-pushback': {
     title: 'When someone asks you to explain your limit again',
-    intro: 'The son considers contact without getting the acknowledgment he wanted. Practise keeping your limit when another explanation is unlikely to help.',
+    intro: 'Plan for the point when another explanation is unlikely to help. Decide what you can repeat and how you will follow through.',
     prompts: [
       'Write a limit you have already stated. Which words describe what you can actually follow through on?',
       'What is the most likely pushback? Draft one response you can repeat without reopening the decision.',
@@ -133,7 +133,7 @@ const worksheetPlans = {
   },
   'adult-contact': {
     title: 'Decide what kind of contact fits',
-    intro: 'The episode about fathers and silence asks what a call feels like to the person making it. Decide what contact, if any, you want to offer now.',
+    intro: 'Consider what contact actually feels like, including who starts it, how long it lasts and what gets discussed. Decide what you want to offer now.',
     prompts: [
       'List the contact you currently have: frequency, place, length, and what usually gets discussed.',
       'Which part feels manageable? Choose one form you can try or a period of space you can take.',
@@ -144,7 +144,7 @@ const worksheetPlans = {
   },
   'father-listen': {
     title: 'Listen when your child says you hurt them',
-    intro: 'George asks for an honest account and hears that his idea of what was best differed from what his son needed. Practise listening to one part of their story.',
+    intro: 'You may remember the event differently. Practise staying with what your child experienced long enough to check that you have heard them.',
     prompts: [
       'What has your child actually told you? Write down their words as closely as you remember them.',
       'Put your own reasons on a separate line. What can you acknowledge before explaining those reasons?',
@@ -155,7 +155,7 @@ const worksheetPlans = {
   },
   'father-advice': {
     title: 'Offer advice they can decline',
-    intro: 'The farm discussion distinguishes tending a tree from determining its shape. Use one realistic offer of support and let your child choose.',
+    intro: 'Treat advice as something your child can accept or decline. Name any shared responsibility separately and let them keep the part of the decision that belongs to them.',
     prompts: [
       'Name the decision and whose job it is to make it. Where, if anywhere, do you have a shared responsibility?',
       'Write what listening, information, and practical help would each look like for this situation.',
@@ -166,7 +166,7 @@ const worksheetPlans = {
   },
   'mother-space': {
     title: 'Agree on a new rhythm for contact',
-    intro: 'The speakers describe the ordinary work of staying emotionally close and the time together they found after a family routine changed. Ask what kind of connection fits now.',
+    intro: 'A familiar routine can stop fitting as your child’s life changes. Ask what kind of contact you can both offer now.',
     prompts: [
       'Choose one routine that has changed. What did it give you, and what might it have been like for your child?',
       'Write one small invitation they can decline, with a clear time or form of contact.',
@@ -177,7 +177,7 @@ const worksheetPlans = {
   },
   'mother-mediator': {
     title: 'Step out of the middle',
-    intro: 'The hosts ask whose concerns get heard when a family disagrees. Think about what happens when someone asks you to carry a message for them.',
+    intro: 'If someone regularly asks you to carry messages, identify what you are willing to hear and what belongs to the people in conflict.',
     prompts: [
       'Write a recent request made to you. What belonged to you, and what belonged to the people in conflict?',
       'Choose which part you are willing to do. Can you listen without repeating a private account or pressing anyone for a response?',
@@ -188,7 +188,7 @@ const worksheetPlans = {
   },
   'couple-argument': {
     title: 'Plan a pause in a recurring argument',
-    intro: 'The son describes anger as the emotion that gets the lead role. If both partners can safely choose when to speak or leave, plan a way back to the original point.',
+    intro: 'If both partners can safely pause or leave, decide how to stop a recurring argument before it turns personal and how to return to the original issue.',
     prompts: [
       'Pick one recurring issue. What usually signals that the discussion has shifted from the problem to personal criticism?',
       'Agree on words either person can use to pause. If you both want to return, when and where will you do that?',
@@ -199,7 +199,7 @@ const worksheetPlans = {
   },
   'couple-family': {
     title: 'Answer a family request together',
-    intro: 'George speaks about the pressures that came with providing. Talk about the practical cost and the family meaning of a request before either partner gives an answer.',
+    intro: 'A request from relatives can mean different things to each partner. Talk about its practical cost and its meaning before either of you answers.',
     prompts: [
       'Describe the request. What would saying yes mean for your time, money, care or privacy?',
       'What meanings might each family attach to a yes or a no? Which decisions genuinely affect both partners?',

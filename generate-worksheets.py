@@ -44,7 +44,7 @@ const catalog = renderer.slice(renderer.indexOf('const episodes ='), renderer.in
 const data = scripts.map(name => fs.readFileSync(name + '.js', 'utf8')).join('\n') + '\n' + catalog;
 const context = vm.createContext({});
 vm.runInContext(data, context);
-const result = vm.runInContext('({worlds: [...editorialWorlds, ...audienceWorlds], worksheetPlans, podcastTopics, podcastMoments, episodes, sources})', context);
+const result = vm.runInContext('({worlds: [...editorialWorlds, ...audienceWorlds], worksheetPlans, relatedEpisode, episodes, sources})', context);
 console.log(JSON.stringify(result));
 """
 
@@ -62,11 +62,6 @@ def draw(canvas, text, style, top, x=LEFT, width=CONTENT):
 
 def linked(url, text):
     return f'<link href={quoteattr(url)} color="#354322"><u>{safe(text)}</u></link>'
-
-
-def timecode(seconds):
-    minutes, remainder = divmod(seconds, 60)
-    return f"{minutes}:{remainder:02d}"
 
 
 def create_pdf(path, world, plan, details, catalog):
@@ -96,17 +91,15 @@ def create_pdf(path, world, plan, details, catalog):
     top = draw(pdf, "WORDS YOU COULD TRY", "label", top) - 5
     top = draw(pdf, "“" + safe(plan["line"]) + "”", "quote", top) - 18
 
-    top = draw(pdf, "WATCH THE CONVERSATION", "label", top) - 4
-    for key in details["podcastTopics"][world["id"]][1][:2]:
-        episode_id, seconds, label, _ = details["podcastMoments"][key]
-        episode = catalog[episode_id]
-        url = f"https://www.youtube.com/watch?v={episode['videoId']}&t={seconds}s"
-        top = draw(pdf, linked(url, f"{timecode(seconds)}  {label}") + "  (" + safe(episode["title"]) + ")", "source", top) - 3
+    top = draw(pdf, "RELATED PODCAST EPISODE", "label", top) - 4
+    episode = catalog[details["relatedEpisode"][world["id"]]]
+    url = f"https://www.youtube.com/watch?v={episode['videoId']}"
+    top = draw(pdf, linked(url, episode["title"]), "source", top) - 3
 
     top = draw(pdf, "FURTHER READING" if "reading" in plan else "RESEARCH FOR CONTEXT", "label", top - 7) - 4
     research_title, research_url = plan.get("reading") or details["sources"][plan["research"]]
     top = draw(pdf, linked(research_url, research_title), "source", top) - 4
-    top = draw(pdf, "This worksheet is an editorial exercise adapted from the podcast.", "fine", top)
+    top = draw(pdf, "A reflection and conversation tool from The Chacha Project.", "fine", top)
     if top < 62:
         raise ValueError(f"Content exceeds the print area for {world['id']}")
 
@@ -123,7 +116,7 @@ def create_pdf(path, world, plan, details, catalog):
     if plan["title"] not in " ".join(page.extract_text().split()):
         raise ValueError(f"Missing title in {path.name}")
     links = [annotation.get_object()["/A"]["/URI"] for annotation in page["/Annots"]]
-    if research_url not in links or not any("youtube.com/watch?" in url for url in links):
+    if research_url not in links or url not in links or any("&t=" in link for link in links):
         raise ValueError(f"Missing source links in {path.name}")
 
 

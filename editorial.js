@@ -8,13 +8,13 @@ const formats = {
 };
 
 const episodes = [
-  { id: 'silence', title: 'Why Children Stop Talking to Their Fathers', videoId: 'WJKjfy626wM', summary: 'A father and son explore control, fear and emotional distance.' },
-  { id: 'hurt', title: 'Why Parents Hurt the Children They Love', videoId: '-eA1R4EgD6w', summary: 'Explore how parents can hurt their children even when they love them.' },
-  { id: 'healing', title: 'Healing Begins With the Truth', videoId: '1nzvbq_Dom4', summary: 'A father and son talk about facing pain as part of healing.' },
-  { id: 'control', title: 'When Love Becomes Control', videoId: 'v7kb3hTj3hQ', summary: 'A father and son discuss how control can show up in parenting.' },
-  { id: 'avoid', title: 'How to Have the Conversation Your Family Keeps Avoiding', videoId: 'oWrNj83PrjQ', summary: 'Explore how families can begin difficult conversations.' },
-  { id: 'fear', title: 'What We Don’t Understand About Raising Children', videoId: 'mX0aiWTBsjM', summary: 'A father and son share different perspectives on raising children.' },
-  { id: 'start-over', title: 'I Quit My Job to Start Over', videoId: 'U0WBRoWFYhw', summary: 'A son asks his father if changing direction disappointed him.' }
+  { id: 'silence', title: 'Why Children Stop Talking to Their Fathers', videoId: 'WJKjfy626wM' },
+  { id: 'hurt', title: 'Why Parents Hurt the Children They Love', videoId: '-eA1R4EgD6w' },
+  { id: 'healing', title: 'Healing Begins With the Truth', videoId: '1nzvbq_Dom4' },
+  { id: 'control', title: 'When Love Becomes Control', videoId: 'v7kb3hTj3hQ' },
+  { id: 'avoid', title: 'How to Have the Conversation Your Family Keeps Avoiding', videoId: 'oWrNj83PrjQ' },
+  { id: 'fear', title: 'What We Don’t Understand About Raising Children', videoId: 'mX0aiWTBsjM' },
+  { id: 'start-over', title: 'I Quit My Job to Start Over', videoId: 'U0WBRoWFYhw' }
 ];
 const allWorlds = [...editorialWorlds, ...audienceWorlds];
 const personById = new Map(perspectives.map(person => [person.id, person]));
@@ -56,35 +56,15 @@ function worldList(worlds, person) {
 
 function resourceCard(world, type, entry, person) {
   const url = forRole('resource/' + world.id + '/' + entry.id, person);
-  const adapted = podcastResourceRewrites[entry.id];
+  const rewrite = resourceRewrites[entry.id];
   return '<article class="resource-card">' +
     (entry.image ? '<img class="portrait" src="' + entry.image + '" alt="" loading="lazy">' : '') +
     tag(formats[type][0]) + '<h3><a href="' + url + '">' + entry.title + '</a></h3>' +
-    (entry.quote && !adapted ? '<blockquote><p>“' + entry.quote + '”</p><cite>Illustrative perspective</cite></blockquote>' : '') +
-    '<p>' + (adapted?.summary || entry.summary) + '</p></article>';
+    (entry.quote && !rewrite ? '<blockquote><p>“' + entry.quote + '”</p><cite>Illustrative perspective</cite></blockquote>' : '') +
+    '<p>' + (rewrite?.summary || entry.summary) + '</p></article>';
 }
 
-function timeLabel(totalSeconds) {
-  const minutes = Math.floor(totalSeconds / 60);
-  return minutes + ':' + String(totalSeconds % 60).padStart(2, '0');
-}
-
-function watchMoments(keys, includeEpisode = true) {
-  return '<ul class="watch-moments">' + keys.map(key => {
-    const [episodeId, seconds, label, description] = podcastMoments[key];
-    const episode = episodeById.get(episodeId);
-    return '<li><a href="https://www.youtube.com/watch?v=' + episode.videoId + '&amp;t=' + seconds + 's">' +
-      '<span class="moment-time">' + timeLabel(seconds) + '</span> ' + label +
-      '</a>' + (includeEpisode ? '<span class="moment-episode">' + episode.title + '</span>' : '') +
-      '<p>' + description + '</p></li>';
-  }).join('') + '</ul>';
-}
-
-function podcastAside(heading, note, keys) {
-  return '<aside class="podcast-aside"><h2>' + heading + '</h2>' + (note ? '<p>' + note + '</p>' : '') + watchMoments(keys) + '</aside>';
-}
-
-const episodeSummary = episode => podcastEpisodes[episode.id][0];
+const episodeSummary = episode => podcastEpisodes[episode.id];
 
 function episodeCard(episode, person) {
   const world = worldByEpisode.get(episode.id);
@@ -123,7 +103,7 @@ function worksheetsPage(person) {
   });
   return crumb(person ? personLink(person) : resourcesLink, 'Printable worksheets') +
     pageIntro('Resources', 'Printable worksheets', [
-      'Choose a one-page PDF with writing space, a line you can try, and links to the podcast moments and research behind it.'
+      'Choose a one-page PDF with writing space, a line you can try, and links to a full podcast conversation and further reading.'
     ]) + roleChooser(person, 'worksheets') + grid(cards, 'three');
 }
 
@@ -181,14 +161,12 @@ function topicPage(world, person) {
   const first = next.resources[0];
   const curated = world.related.map(id => worldById.get(id)).filter(related => inPath(related, person));
   const related = curated.length || !person ? curated : worldsFor(person).filter(other => other !== world).slice(0, 3);
-  const [podcastNote, moments] = podcastTopics[world.id];
   const stories = podcastStories.filter(story => story.worlds.includes(world.id) && (!person || story.audiences.includes(person.id)));
   return crumb(person ? personLink(person) : worldsLink, world.theme) +
-    '<div class="world-hero"><div>' + pageIntro(world.theme, world.question, world.intro) +
+    '<div class="world-hero"><div>' + pageIntro(world.theme, world.question, [...world.intro, topicEnrichment[world.id]]) +
     '<div class="topic-next"><strong>Try this first</strong><p>' + first.summary + '</p><a class="button" href="' +
       forRole('resource/' + world.id + '/' + first.id, person) + '">' + first.title + '</a>' +
       '<p class="worksheet-topic-link">' + worksheetLink(world, 'Download topic worksheet (PDF)') + '</p></div></div>' + jumpLinks + '</div>' +
-    podcastAside('From the podcast', podcastNote, moments) +
     '<div class="world-sections">' + world.sections.map(group => topicSection(world, group, person)).join('') + '</div>' +
     (world.closing ? '<p class="closing-note">' + world.closing + '</p>' : '') +
     (stories.length ? area('Read more in the Journal', grid(stories.map(story => storyCard(story, person)), 'three')) : '') +
@@ -244,8 +222,8 @@ function scenarioMarkup(scenario) {
 
 function resourcePage(entry, person) {
   const { world, type } = entry;
-  const adapted = podcastResourceRewrites[entry.id];
-  const note = podcastResourceNotes[entry.id];
+  const rewrite = resourceRewrites[entry.id];
+  const body = rewrite?.body || (resourceEnrichment[entry.id] ? [...entry.body, resourceEnrichment[entry.id]] : entry.body);
   let activity = '';
   if (entry.prompts) activity = reflectionForm(entry);
   if (entry.steps) activity = '<ol class="steps">' + entry.steps.map(([heading, instruction]) => '<li><h2>' +
@@ -258,14 +236,13 @@ function resourcePage(entry, person) {
     entry.limitation + '</p><h3>Sources</h3><ul class="sources">' + entry.references.map(([label, href]) =>
       '<li><a href="' + href + '">' + label + '</a></li>').join('') + '</ul></div>';
   const visual = entry.image ? '<img class="article-image" src="' + entry.image + '" alt="Illustrative portrait">' : '';
-  const quote = entry.quote && !adapted ? '<blockquote class="featured-quote"><p>“' + entry.quote + '”</p><cite>Illustrative perspective, not an interview quotation</cite></blockquote>' : '';
-  const podcast = adapted ? podcastAside('Watch the moments behind this piece', '', adapted.moments)
-    : note ? podcastAside('From the podcast', note[0], [note[1]]) : '';
+  const quote = entry.quote && !rewrite ? '<blockquote class="featured-quote"><p>“' + entry.quote + '”</p><cite>Illustrative perspective, not an interview quotation</cite></blockquote>' : '';
+  const video = rewrite && world.episode ? relatedConversation(world.episode) : '';
   return crumb(person ? personLink(person) : resourcesLink, topicLink(world, person), formats[type][0]) +
-    '<article class="reading">' + pageIntro(adapted ? 'Perspective from the podcast' : formats[type][0], entry.title, [adapted?.summary || entry.summary]) + visual + quote +
-    '<div class="reading-body">' + paragraphs(adapted?.body || entry.body) + (type === 'research' ? activity + podcast : podcast + activity) +
+    '<article class="reading">' + pageIntro(formats[type][0], entry.title, [rewrite?.summary || entry.summary]) + visual + quote +
+    '<div class="reading-body">' + paragraphs(body) + activity +
     (entry.takeaway ? '<p class="closing-note">' + entry.takeaway + '</p>' : '') + '</div>' +
-    '<p class="worksheet-topic-link">' + worksheetLink(world, 'Download topic worksheet (PDF)') + '</p>' +
+    '<p class="worksheet-topic-link">' + worksheetLink(world, 'Download topic worksheet (PDF)') + '</p>' + video +
     '<div class="resource-footer"><a href="' + forRole('topic/' + world.id + '/' + type, person) + '">Back to ' + world.theme.toLowerCase() +
     '</a> · <a href="' + forRole('resources', person) + '">Browse the library</a></div></article>';
 }
@@ -280,10 +257,9 @@ function conversationsPage(person) {
 
 function episodePage(episode, person) {
   const world = worldByEpisode.get(episode.id);
-  const [, moments] = podcastEpisodes[episode.id];
   return crumb('<a href="' + forRole('conversations', person) + '">Conversations</a>', world.theme) +
     '<article class="reading">' + pageIntro('Family Therapy Podcast', episode.title, [episodeSummary(episode)]) + episodePlayer(episode) +
-    area('Watch by moment', watchMoments(moments, false)) + area('Keep exploring', worldList([world], person)) + '</article>';
+    area('Keep exploring', worldList([world], person)) + '</article>';
 }
 
 function perspectivePage(person) {
@@ -305,6 +281,11 @@ function perspectivesPage() {
   ]) + perspectiveCards() + '<p class="library-link">' + worldsLink + '</p>';
 }
 
+function relatedConversation(id) {
+  const episode = episodeById.get(id);
+  return area('Watch the full conversation', '<h3>' + episode.title + '</h3>' + episodePlayer(episode));
+}
+
 function storyCard(story, person) {
   return '<article class="resource-card">' + tag(story.voice) + '<h3><a href="' + forRole('journal/' + story.id, person) + '">' +
     story.title + '</a></h3><p>' + story.summary + '</p></article>';
@@ -320,10 +301,10 @@ function journalPage(person) {
   const perspectives = cards('perspective');
   const research = cards('research');
   return crumb('Journal') + pageIntro('The Journal', 'What we’re learning from our conversations', [
-    'Essays adapted from George Chacha and his son’s Family Therapy Podcast conversations. Follow the time links to hear the exchanges that informed each piece.'
+    'Explore the everyday decisions, difficult conversations and changes that can shape family relationships.'
   ]) + roleChooser(person, 'journal') +
     (lead.length ? area('Two sides of the same relationship', grid(lead.map(entry => resourceCard(entry.world, entry.type, entry, person)), 'two')) : '') +
-    area('Essays from the podcast', grid(stories.map(story => storyCard(story, person)), 'three')) +
+    area('Essays on family relationships', grid(stories.map(story => storyCard(story, person)), 'three')) +
     (perspectives.length ? area('More perspectives', grid(perspectives, 'three')) : '') +
     (research.length ? area('Research readings', grid(research, 'three')) : '');
 }
@@ -332,8 +313,7 @@ function journalStoryPage(story, person) {
   const worlds = story.worlds.map(id => worldById.get(id)).filter(world => inPath(world, person));
   return crumb('<a href="' + forRole('journal', person) + '">Journal</a>', story.title) +
     '<article class="reading">' + pageIntro(story.voice, story.title, [story.summary]) +
-    '<p class="muted">Adapted from the Family Therapy Podcast by The Chacha Project.</p>' +
-    '<div class="reading-body">' + paragraphs(story.body) + podcastAside('Watch the moments behind this essay', '', story.moments) + '</div>' +
+    '<div class="reading-body">' + paragraphs(story.body) + '</div>' + relatedConversation(story.episode) +
     (worlds.length ? area('Find a practical next step', worldList(worlds, person)) : '') + '</article>';
 }
 
@@ -371,7 +351,7 @@ function filterResources(person) {
   const world = document.getElementById('resource-world').value;
   const query = normalise(document.getElementById('resource-search').value);
   const filtered = library.filter(entry => inPath(entry.world, person) && (!type || type === entry.type) && (!world || world === entry.world.id) &&
-    matches(query, [entry.title, podcastResourceRewrites[entry.id]?.summary || entry.summary, entry.world.question, entry.world.theme, formats[entry.type][0]]));
+    matches(query, [entry.title, resourceRewrites[entry.id]?.summary || entry.summary, entry.world.question, entry.world.theme, formats[entry.type][0]]));
   document.getElementById('resource-results').innerHTML = filtered.length
     ? grid(filtered.map(entry => resourceCard(entry.world, entry.type, entry, person)), 'three')
     : '<p>No matching resources. Try changing a filter or searching for fewer words.</p>';

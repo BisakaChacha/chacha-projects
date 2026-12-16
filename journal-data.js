@@ -1,90 +1,90 @@
 const podcastStories = [
   {
-    id: 'pruning-and-tending', title: 'What the tree needed', voice: 'Father and adult son',
-    summary: 'A badly pruned tree helps father and son put words to a decades-old disagreement about care.',
-    audiences: ['father', 'mother', 'adult'], worlds: ['control', 'father-advice', 'expectations'], moments: ['tree', 'nurture', 'heard'],
+    id: 'pruning-and-tending', title: 'What care looks like when a child is growing up', voice: 'Parenting and autonomy',
+    summary: 'Work out when a child needs help, when a limit is appropriate, and when to give them more say over what happens next.',
+    audiences: ['father', 'mother', 'adult'], worlds: ['control', 'father-advice', 'expectations'], episode: 'control',
     body: [
-      'The son describes a particular tree on the farm. He had wanted the branches to go in a certain direction and began cutting to make it happen. The result he remembers is untidy: branches going up and across from places he had not planned. The tree makes it possible to talk about shaping a child without starting by judging a parent.',
-      'Later he brings the tree back. He still puts mulch around his trees. He pays attention to flowering and tends them differently as they grow. He is making room in the conversation for the experience his father brings, including the fact that children need adults to make some decisions for them. The question is which decisions belong to that period of care, and which ones are still being made out of habit after the child is older.',
-      'George hears this after asking his son for an honest account of him as a parent. His son’s image does not settle what he got right. It gives him a way to hear how the same behaviour might have looked like help from one side and pressure from the other. By the end, he is considering whether the good future he imagined was the one his children themselves wanted.',
-      'You can use the image with a real decision in front of you. If it concerns an adult child, ask what you know that would help them decide, what help they would welcome, and which parts of the outcome belong to them. Offering that help once makes space to hear the answer.'
+      'A young tree may need water, mulch, and support while it establishes itself. A grower who tries to direct every branch can end up cutting back the growth they were hoping for. There is a difference between tending to what is growing and trying to control what shape it will eventually take.',
+      'The distinction in parenting is easier to see when the decision is specific. A young child may need a rule about getting home safely. A teenager can have more say in how they follow that rule. An adult child may be choosing work that a parent would never choose, even though the parent knows plenty about how uncertainty can feel. Each is a different place to offer help.',
+      'The urge to take over can carry the weight of a parent’s own experience. If money was scarce when you were young, a child turning away from a steady path may worry you. Name the concrete risk: rent, school fees, or an obligation you share. That leaves room to ask which risks the person making the decision sees and what they are doing about them.',
+      'The next time you feel compelled to step in, name the part of the decision that belongs to you. Offer the help you can genuinely leave with the other person. When they make a choice you would not make, keep your relationship available to them.'
     ]
   },
   {
-    id: 'the-job-he-left', title: 'The job he left and the time he gained', voice: 'Adult child',
-    summary: 'The son asks whether leaving a career disappointed his father, and hears an answer that changes as his father keeps talking.',
-    audiences: ['adult', 'father', 'mother'], worlds: ['expectations', 'understand', 'mother-space', 'trust'], moments: ['moved', 'ladder', 'disappointment'],
+    id: 'the-job-he-left', title: 'When your idea of success changes', voice: 'Adult life and family expectations',
+    summary: 'Leaving a career or choosing a different way of life can unsettle a family. There are ways to talk about the choice and the relationship separately.',
+    audiences: ['adult', 'father', 'mother'], worlds: ['expectations', 'understand', 'mother-space', 'trust'], episode: 'start-over',
     body: [
-      'The son had done the things he had been told would lead somewhere: education, work in the city, a career people around him could recognise. He describes leaving that route and returning to the village to farm. When he brings the decision up with his father, he recalls wondering whether it looked like throwing away his parents’ investment.',
-      'George remembers the pride of seeing his son on television. He tells him that leaving the job hurt and that some of his hopes fell away with it. Then he describes a different set of memories: seeing his son work on the farm, visiting, and the two of them spending time together. He has an answer about what the day of the resignation felt like and another about what happened during the months that followed.',
-      'It is easy to hear only the first answer in conversations about a life decision. If a parent says they were disappointed, the adult child may hear a prediction about the whole relationship. Here, the father eventually has new experiences to talk about. The son’s question allows both answers to be spoken.',
-      'Your own experiment might be much smaller than quitting a job. Write down what you think your parents hoped a choice would give you, then write down what you hope it gives you today. If those reasons differ, you have a clearer way to talk about what you are choosing and why.'
+      'A secure job in the city can mean stability, proof that years of school paid off, and a future a parent feels proud to picture. For the person doing the work, there may also be an exhausting routine or a sense that they chose the path a long time ago for reasons they no longer recognise. A move back to a village, a different kind of work, or a simpler life can look different from each side.',
+      'Start with the parts of the decision that affect other people directly. If there are commitments around money, housing, or caring for someone, make a plan for them. Then say what you are hoping to find in the choice itself. Being clear about responsibilities means the conversation can also make room for desire, purpose and the shape of your days.',
+      'A parent may need time to grieve the future they expected. That reaction can be spoken about without being set up as an obstacle for the adult child to remove. Relationships also gain ordinary things over time: a visit that happens more often, an interest shared, an evening that does not revolve around how well work is going.',
+      'If you are still deciding, ask what a small experiment could tell you. Try the work on a manageable scale and see what you like about a normal day at it. You can let the experience inform a decision before asking your family to understand it all.'
     ]
   },
   {
-    id: 'when-second-felt-like-failure', title: 'When second place felt like failure', voice: 'Adult child',
-    summary: 'A recurring comparison followed the son from school into how he spoke to himself as an adult.',
-    audiences: ['adult', 'father', 'mother'], worlds: ['understand', 'hurt', 'father-listen', 'patterns'], moments: ['comparison', 'innerVoice'],
+    id: 'when-second-felt-like-failure', title: 'When second place feels like failure', voice: 'Achievement and self-worth',
+    summary: 'Repeated comparisons can change what a child hears in the next piece of praise, and what an adult expects of themselves.',
+    audiences: ['adult', 'father', 'mother'], worlds: ['understand', 'hurt', 'father-listen', 'patterns'], episode: 'fear',
     body: [
-      'In the conversation about raising children, the son recalls doing well at school and still experiencing an outcome short of first as a failure. The ranking matters less to him than the ordinary repetition around it. In his memory, the comparisons were in how his father spoke about school, at school and later at home. He had learned to look for where his achievement fell short before he had a chance to enjoy it.',
-      'A single phrase can be easy for a parent to forget. What the son tries to communicate is that he heard versions of it often enough to know the script. He uses the image of a voice that shows up later, when the parent is nowhere near the decision. George joins in with that image and wonders how to address words that have outlasted the moment in which he spoke them.',
-      'The speakers are describing their experience. What a reader can borrow is a way of making a broad disagreement concrete. If you were the child, what words do you remember hearing often? If you were the parent, what did you actually say when your child brought home news they were proud of?',
-      'One change to try is to let the first response to good news stand on its own. Ask what the child enjoyed or what they are proud of. You can have a separate conversation about goals when it serves a purpose and when they have a say in it.'
+      'Imagine a student bringing home a result they are proud of and being asked who came first. The parent may think they are encouraging ambition. The student has just learned what to check before celebrating: whether somebody else did better. Once the exchange becomes familiar, they may begin to run that comparison themselves.',
+      'For a parent who wants to offer encouragement, timing matters. A child who shares something good is giving you a chance to see them enjoy it. Ask what they did, what felt satisfying, or what they learned. Leave the discussion about how to improve for a moment when they want help with a specific goal.',
+      'Adults can also hear the comparison again when nobody is saying it aloud. On an unproductive day, the familiar thought may make rest feel irresponsible. Ask what standard is being used in that moment and whether it fits the life you are living today.',
+      'The next time you finish something, describe the effort in a sentence without ranking it. If you are responding to a child, try doing the same for them. Give the experience a chance to mean something before measuring it.'
     ]
   },
   {
-    id: 'ordinary-work-of-closeness', title: 'Who does the ordinary work of staying close?', voice: 'Mother and co-parent lens',
-    summary: 'The hosts notice the repeated, everyday ways care gets expressed. Their exchange opens a question about who does that work in a family.',
-    audiences: ['mother', 'couple', 'father'], worlds: ['mother-space', 'mother-mediator', 'couple-family', 'distance'], moments: ['connection', 'stories', 'service'],
+    id: 'ordinary-work-of-closeness', title: 'Who does the ordinary work of staying close?', voice: 'Caregiving and connection',
+    summary: 'The repeated work of listening, noticing, and following up can be shared across a family.',
+    audiences: ['mother', 'couple', 'father'], worlds: ['mother-space', 'mother-mediator', 'couple-family', 'distance'], episode: 'fear',
     body: [
-      'In one conversation, the son challenges an easy explanation for why children in their experience often seemed to talk more readily with their mothers. He draws attention to what mothers did repeatedly: they made care visible in the way they spoke and responded over time. The observation turns the conversation towards work a family can actually notice.',
-      'In another episode George finds a different side of the same question. He went home early and he helped with tasks. He also remembers that his children wanted to tell stories and laugh with him. Helping with a household task and being available for a child to talk are both ways of contributing. A family can be well supplied in one and still have very little of the other.',
-      'For a mother or other caregiver, this raises a question about how responsibilities are shared. Who checks in when a child goes quiet? Who remembers the conversation that needs a follow-up? Who is asked to translate one person’s feelings to everyone else? The two podcast speakers are father and son. These questions apply their observations to a caregiver’s perspective, with no claim to speak on a mother’s behalf.',
-      'Pick one ordinary job the family can share more directly. Another adult can make their own invitation to spend time or take responsibility for following up on something they said. If a child has declined contact, respecting that choice is still part of the work.'
+      'A child can often tell which person will listen when they have a small story to tell. That knowledge builds through ordinary things: someone looks up from what they are doing, asks about a friend by name, or remembers a worry mentioned yesterday. The steady attention is easy to overlook while a family is busy with work, school and household tasks.',
+      'Look at how that work is shared in your family. Who checks in when somebody goes quiet? Who makes it possible to speak about disappointment without turning it into a lesson? The answers have to do with what people do repeatedly, and a caregiver of any gender can learn this part of caring.',
+      'If one person has become the household’s point of contact for every worry, they can share the work without becoming the manager of everybody’s feelings. Another adult can take responsibility for following up on a promise or making their own invitation. Give them room to build a direct relationship.',
+      'Begin with a simple routine someone else can follow through on. Ask about the thing the child talked about last time. Make time for an answer without turning it into an update on grades, chores or plans. If the child has asked for space, give them space.'
     ]
   },
   {
-    id: 'beyond-the-word-anger', title: 'When anger gets the first line', voice: 'Couple and co-parent lens',
-    summary: 'The son describes the emotion that comes quickest to him. Partners can borrow the observation to plan for one argument that keeps returning.',
-    audiences: ['couple', 'father', 'mother'], worlds: ['couple-argument', 'patterns', 'difficult', 'mother-mediator'], moments: ['anger', 'requests', 'intimidation'],
+    id: 'beyond-the-word-anger', title: 'When anger gets the first word', voice: 'Couples and conflict',
+    summary: 'Notice what happens just before a disagreement changes course, then agree on a way to pause and come back.',
+    audiences: ['couple', 'father', 'mother'], worlds: ['couple-argument', 'patterns', 'difficult', 'mother-mediator'], episode: 'fear',
     body: [
-      'The son gives anger the lead role when he describes his emotions. It is an admission about himself, told to a father who is used to talking about responsibility and toughness. The useful detail is the order: anger arrives fast, while the speaker may take longer to put into words what else is going on.',
-      'In a different conversation, he catches his impulse to issue an order over something ordinary. He considers how the encounter could have sounded if he had made a request instead. That change also changes what the other person is allowed to do. A request has a place for an answer someone did not want to hear.',
-      'For two partners, the moment to watch for might be when a discussion about chores or visits becomes a discussion about the other person’s character. If both people can speak freely, agree ahead of time on a pause and what returning would look like. After the pause, see whether you can each describe the original problem in a sentence the other person recognises.',
-      'This is an application of the hosts’ reflections to couples. Their conversation also raises the question of intimidation. If you cannot safely disagree or step away, a shared exercise is an unsuitable place to begin. Seek support you can speak to individually.'
+      'The two of you are talking about a visit, a late call, or unfinished work in the house. One person raises their voice; the other starts listing old examples. It can be several minutes before anybody notices that the discussion has moved from a practical concern to a wider judgement about the relationship.',
+      'Pick one of these turns and describe it without diagnosing the other person. “I start explaining what you always do when I feel cornered” gives you something to work with. You can then ask what the original concern was and what you might need to say about it more directly.',
+      'If both of you can freely ask to stop, agree on wording for a pause and an approximate time to try again. Use the time to settle enough to hear what was said. On returning, check that you both want to talk and ask whether you can each describe the concern in a sentence the other one recognises.',
+      'A pause is useful when someone can actually take it. If speaking plainly or leaving would put either person at risk, set the joint exercise aside and look for individual support.'
     ]
   },
   {
-    id: 'what-gratitude-can-carry', title: 'What gratitude can carry', voice: 'Father and adult son',
-    summary: 'George revisits the idea that the cost of bringing up a child should decide what the child can say years later.',
-    audiences: ['adult', 'father', 'mother', 'couple'], worlds: ['healing', 'apology', 'expectations', 'couple-family'], moments: ['gratitude', 'acknowledgement', 'gradual'],
+    id: 'what-gratitude-can-carry', title: 'What gratitude can carry', voice: 'Family repair',
+    summary: 'Parent and child can acknowledge care and still talk clearly about something that hurt.',
+    audiences: ['adult', 'father', 'mother', 'couple'], worlds: ['healing', 'apology', 'expectations', 'couple-family'], episode: 'healing',
     body: [
-      'When the conversation turns to gratitude, George describes a response familiar to him: a child raises a painful memory and the parent brings up what they had to endure or what they paid for. The pressure of providing was real. The timing of that response matters because the child has just asked the parent to listen to something else.',
-      'George eventually describes raising children as a responsibility he took on. Appreciation can be welcomed when it comes freely. That leaves the child room to say that parts of being raised were painful and also to remember what the parent provided.',
-      'The son later talks about the acknowledgement he wants parents to offer even when a memory is difficult to hear. A family may still be divided on forgiveness or whether they want closer contact. Those questions need time and belong in part to the person who experienced the harm.',
-      'If you hear yourself reaching for the list of what you gave up, it may be worth taking that history seriously somewhere else first. When you return to the conversation, try saying back what you heard. Let the person tell you whether you got it right.'
+      'A parent may remember school fees, long days, or the trouble it took to give their children opportunities. A child raising a painful memory may remember those sacrifices too. When the parent brings them up immediately in response, however, the conversation can start to feel like an audit of how thankful the child has been.',
+      'There is time to talk about what providing cost. Arrange a separate moment for that story so the person who raised the hurt can finish first. Try naming one thing you heard and asking whether you understood it. If you want to talk about a memory of your own, ask whether they have room for it.',
+      'Taking responsibility can look quite ordinary. A family member can stop sharing private news, stop asking a child to reassure them when a subject has been painful, or give someone time after making an apology. The other person still decides how much contact they want.',
+      'If this conversation is in front of you, take one specific expectation of gratitude and set it aside for the length of the exchange. Notice whether the person can tell you more once they no longer have to settle that question first.'
     ]
   },
   {
-    id: 'around-the-mountain', title: 'When there is no answer to go back for', voice: 'Adult child',
-    summary: 'Father and son discuss what to do when a parent will not hear a painful account, and why a limit can be a way forward.',
-    audiences: ['adult'], worlds: ['adult-contact', 'adult-pushback', 'boundaries', 'hurt'], moments: ['mountain', 'noClosure'],
+    id: 'around-the-mountain', title: 'When the answer you want may never come', voice: 'Boundaries and adult family relationships',
+    summary: 'Make a decision about your own contact even when another person will not agree with your account.',
+    audiences: ['adult'], worlds: ['adult-contact', 'adult-pushback', 'boundaries', 'hurt'], episode: 'avoid',
     body: [
-      'The son asks what happens if an adult child tries to talk and finds a parent who will not listen. His father imagines a road coming to a mountain. Going through it is one possible route, but he suggests going around. The image changes the question from how to persuade somebody into where you can go if they refuse.',
-      'Later the son describes the possibility that closure may never arrive. In some circumstances he imagines cordial contact with clear limits. In others, a person may need space. Each choice involves deciding what part of a relationship they are able and willing to take part in today.',
-      'A useful distinction is between the outcome you hope for and the action available to you. You can hope to be heard and also decide that another long call about the same subject is too costly right now. That decision can be specific to a subject, a form of contact or an amount of time.',
-      'Write down one thing you have already tried and the response you actually received. Then plan what you would do if exactly that response came back next time. The plan can be private, and it can change as the circumstances change.'
+      'You have tried to describe what happened. Each time the discussion comes back to whether you remember it correctly or whether you should still be upset. There may be no route through that argument today. Think about where you can go around it.',
+      'One possibility is to decide what kind of contact you can have while leaving the disagreement unresolved. A short visit, ordinary news by text, or keeping certain subjects private are different choices. Taking space can also be the choice that makes sense now. You can review it later without promising anyone a change.',
+      'Separate the hoped-for outcome from the available action. Acknowledgement is something another person can offer. Ending a call when a subject becomes hurtful is something you can plan. A limit works best when you decide how to act on it without needing the other person to say you are right.',
+      'Write down what you have already tried and what happened. Then plan your response if the same exchange comes up again. You can keep that plan private while you work out how much contact you want.'
     ]
   },
   {
-    id: 'what-providing-cost', title: 'What it took to provide', voice: 'Father and couple lens',
-    summary: 'When the son asks about money directly, the father can tell a more particular story about the pressure he carried.',
-    audiences: ['father', 'mother', 'couple', 'adult'], worlds: ['difficult', 'couple-family', 'father-listen', 'understand'], moments: ['money', 'attention', 'picture'],
+    id: 'what-providing-cost', title: 'Talking about the pressure of providing', voice: 'Money, duty and family decisions',
+    summary: 'Separate the real demands of provision from the expectations people bring into the same household decision.',
+    audiences: ['father', 'mother', 'couple', 'adult'], worlds: ['difficult', 'couple-family', 'father-listen', 'understand'], episode: 'avoid',
     body: [
-      'When the son asks his father what it was like to raise a family, the answer first begins as a distinction between different sorts of fathers. The son brings the question back to him. George begins to speak about financial strain and about the way the family had to make ends meet. A large argument about fatherhood makes room for someone to give an account of his own life.',
-      'The father remembers wanting a better future for his children and taking it upon himself to define how they would get there. The son keeps the question open about whose future was being planned. Listening to what the pressure was like gives him something specific to understand, while still leaving room to talk about the effect of the demands.',
-      'That exchange suggests a starting point for partners talking about a request for money or help from relatives. One person may hear the request as a test of family duty, another may see a budget that cannot stretch. Ask what it would cost each of you to say yes and what it would mean to say no. Let both answers be more specific than an argument about which family cares more.',
-      'Later in the episode, the father distinguishes providing money and opportunities from giving recognition and attention. The words are useful for a couple as well: find out whether someone is asking for a solution, for practical help, or for you to hear what they are carrying.'
+      'If money was tight while you were raising a family, every choice about the future may have felt consequential. Education, a steady income and a path out of uncertainty could seem like the things a parent needed most to secure. Talking about that pressure in concrete terms can make it easier to hear each other.',
+      'Ask what the constraint actually was. Was there a gap between the pay and the bills? A stretch of time when you could not rely on work? There is a difference between hearing someone describe what they carried and being told that their hardship decides how you should feel about what happened to you.',
+      'Two partners may have learned different things about what a family member owes. When a relative makes a request, name what it would cost in money, time, privacy or care. Say what accepting or refusing would mean to each of you. Try to agree on what the household can offer before anyone gives an answer.',
+      'A clear response can leave room for warmth. Give the time or amount you can really commit, or say when you will be able to reply. There is no need to blame one partner for a limit you have reached together.'
     ]
   }
 ];

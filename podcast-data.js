@@ -1,175 +1,138 @@
-const podcastMoments = {
-  comingHome: ['silence', 0, 'When Dad came home', 'The episode opens with a contrast: children laugh and talk together, then the mood changes when their father arrives. He remembers how often his attention went to finding faults.'],
-  stories: ['silence', 1470, 'The stories he missed', 'The father remembers that his children wanted to laugh with him and exchange stories. Looking back, he sees how often he spent that time correcting them.'],
-  tough: ['silence', 1755, 'Who gets to count as a man?', 'The son describes what it was like to have boys measured against an adult ideal of manhood. He remembers how much room there was for correction and how little room there seemed to be for falling short.'],
-  silence: ['silence', 2930, 'What a phone call can represent', 'A discussion about adult children who rarely call asks parents to consider what distance might mean to the person who chooses it.'],
-  loveControl: ['hurt', 9, 'What he once called love', 'The father says he used to see control as a way of loving his family. He revisits that belief and what it let him overlook.'],
-  authority: ['hurt', 734, 'When the system is always right', 'The son describes a household where the father set the rules and signs of frustration were treated as a problem with the child.'],
-  homework: ['hurt', 1341, 'Being home and being available', 'The father remembers coming straight home from work. He had thought of homework checks as time spent with the children, then begins to question what the time felt like for them.'],
-  requests: ['hurt', 1575, 'When an order could have been a request', 'The son remembers catching his own impulse to give an instruction and considers a way to ask that lets another person answer.'],
-  service: ['hurt', 1967, 'Doing an ordinary share of the work', 'The father describes helping with cooking as one way to make care visible in the ordinary work of a household.'],
-  intimidation: ['hurt', 3373, 'A conversation without intimidation', 'The father talks about giving up fear and intimidation as ways of handling disagreement. They consider whose concerns get heard when a family talks.'],
-  listening: ['healing', 11, 'The moment before the defence', 'The opening contrasts the impulse to point to everything a parent sacrificed with the work of hearing what the child came to say.'],
-  gratitude: ['healing', 632, 'Gratitude without a debt', 'The father questions whether raising a child gives a parent a claim on the child’s gratitude. He describes care as a responsibility he took on.'],
-  acknowledgement: ['healing', 1144, 'What acknowledgement can sound like', 'The son describes how much it matters when a parent can acknowledge what the child experienced, even if the conversation is messy.'],
-  gradual: ['healing', 1261, 'Repair can be gradual', 'Father and son discuss how long-standing hurt may take time to address and why people cannot be pushed into feeling close again.'],
-  forgiveness: ['healing', 1556, 'The speakers differ about forgiveness', 'Father and son discuss how forgiveness relates to hurt. Their views and experiences are part of the conversation, and readers may reach different conclusions about contact or repair.'],
-  invitation: ['control', 63, 'An opening question about a life together', 'The father asks what his son would honestly say about him if he were writing his eulogy. He makes the question personal by acknowledging his mistakes.'],
-  impact: ['control', 103, 'A parent’s best and a child’s experience', 'The son acknowledges the work his father put into raising him and asks whose idea of a good future guided the decisions.'],
-  tree: ['control', 249, 'The shape of a tree', 'The son uses a tree he pruned on the farm to ask what happens when care starts to mean shaping someone to fit a plan.'],
-  nurture: ['control', 582, 'Care at the right time', 'The son returns to the tree and talks about mulch and tending it at particular stages. He makes room for guidance while asking parents to practise letting go.'],
-  heard: ['control', 976, 'What it was like to hear his son', 'The father says hearing his son made him consider whether what he wanted for his children was what they would have chosen for themselves.'],
-  picture: ['avoid', 0, 'The future he had already pictured', 'The father remembers deciding in advance what success should look like for his children and using that picture to judge their choices.'],
-  money: ['avoid', 299, 'Fear behind the pressure', 'Asked what it was actually like to raise a family, the father speaks about financial strain and the everyday work of making ends meet.'],
-  attention: ['avoid', 1149, 'What provision could not replace', 'The father reflects on how much children need recognition, affection and someone who listens to them, alongside what parents provide.'],
-  invitationRepair: ['avoid', 895, 'Who makes the first invitation?', 'The father describes parents taking the first step to hear their children. A useful question for readers is how to make that offer easy to decline.'],
-  mountain: ['avoid', 1060, 'Going around the mountain', 'They discuss a parent who will not hear the account. The father uses a road around a mountain to think about finding a way forward without winning an argument.'],
-  noClosure: ['avoid', 1331, 'When an answer never comes', 'The son considers what it might mean to accept that closure may be unavailable, then decide what contact is possible.'],
-  language: ['fear', 59, 'A language that carried a history', 'The father talks about how speaking his mother tongue connects him with his history, and regrets that he did not introduce his son to it earlier.'],
-  fear: ['fear', 239, 'The fears he could say out loud', 'The father names fears about his children inheriting his difficulties and what failure might mean for the family. He says those fears guided decisions he once understood as love.'],
-  anger: ['fear', 839, 'When anger gets the lead role', 'The son describes anger as the emotion that gets the lead role for him. It is a description of his own learned response.'],
-  connection: ['fear', 30, 'The work of staying emotionally close', 'The hosts discuss the repeated ways mothers in their lives expressed care. The son asks what fathers could learn from that work.'],
-  comparison: ['fear', 2212, 'The comparisons that stayed', 'The son remembers comparison as a recurring feature of conversations about school. What the parent may have heard as encouragement is remembered by the child as being measured against somebody else.'],
-  innerVoice: ['fear', 2626, 'A voice the child keeps hearing', 'They use the image of a voice that stays with a child to talk about the words a parent repeats. The father asks how a family might begin to deal with that legacy.'],
-  moved: ['start-over', 86, 'Leaving the city', 'The son describes moving to the village to focus on farming and sustainable living. He asks his father how that looked from the other side.'],
-  ladder: ['start-over', 537, 'Whose ladder was he climbing?', 'The son reflects on the familiar route from university to a career and why, after several years in it, he no longer felt it was the life he wanted.'],
-  disappointment: ['start-over', 929, 'Disappointment and the time they gained', 'The father remembers his pride in seeing his son on television. He admits how it felt when his son left that work, and describes what ordinary time together on the farm has come to mean.'],
-  enough: ['start-over', 2029, 'Noticing what is already there', 'The conversation returns to the value of things a family might overlook while pursuing the next achievement.']
-};
-
 const podcastEpisodes = {
-  silence: ['The father remembers ordinary evenings that became inspections. His son asks what children learn to keep to themselves when a parent comes home looking for what needs correcting.', ['comingHome', 'stories', 'tough', 'silence']],
-  hurt: ['The two revisit how being present at home coexisted with a need to correct and control. They ask what care looks like when family members can speak without fear.', ['loveControl', 'authority', 'homework', 'requests', 'service', 'intimidation']],
-  healing: ['The father rethinks the gratitude he expected from his children. The conversation also makes room for disagreement about forgiveness and for repair that takes time.', ['listening', 'gratitude', 'acknowledgement', 'gradual', 'forgiveness']],
-  control: ['The father asks for an honest account of what it was like to be his child. The son answers with an image from the farm: a tree can need tending without needing every branch shaped.', ['invitation', 'impact', 'tree', 'nurture', 'heard']],
-  avoid: ['The son asks his father about the pressure of providing for a family. They also discuss the difficult case of a parent who is unwilling to hear what the child has to say.', ['picture', 'money', 'invitationRepair', 'mountain', 'attention', 'noClosure']],
-  fear: ['They talk about the fears fathers may struggle to name, the emotional work that sustains closeness, and the experience of hearing comparison again and again as a child.', ['language', 'fear', 'anger', 'connection', 'comparison', 'innerVoice']],
-  'start-over': ['The son asks his father what it felt like to watch him leave city work for a life on the farm. The father speaks about disappointment and the different kind of relationship he found afterwards.', ['moved', 'ladder', 'disappointment', 'enough']]
+  silence: 'A conversation about how the ordinary hours at home can shape whether children feel free to tell their father what is happening in their lives.',
+  hurt: 'Explore how providing for a family can coexist with behaviours that hurt, and what changes when warmth and attention become part of everyday care.',
+  healing: 'Consider what it takes to hear a painful account, set aside expectations of gratitude, and let repair take the time it needs.',
+  control: 'An exploration of the difference between giving a child support and deciding in advance who they should become.',
+  avoid: 'A conversation about the pressures parents carry, how to start an honest family discussion, and what to do when someone cannot take part.',
+  fear: 'Explore how family expectations, repeated comparisons and ideas about being strong can shape the way people speak and listen.',
+  'start-over': 'A conversation about changing direction in adult life and staying connected when a child’s idea of success differs from their parent’s.'
 };
 
-const podcastTopics = {
-  distance: ['The father remembers coming home ready to find what was wrong, when his children had wanted someone to laugh with and tell stories to. That memory gives the question about unanswered phone calls a history. Before asking for more contact, a parent can ask what contact with them used to feel like.', ['stories', 'silence']],
-  hurt: ['George talks about thinking he was giving his family time because he came home straight from work. From inside the evening, it often meant another homework check. A useful place to begin is with a specific event and what it cost the person who experienced it.', ['homework', 'impact']],
-  healing: ['A turning point in their conversations came when the father stopped treating gratitude as a condition for being heard. Their conversations also show how people can disagree about forgiveness while acknowledging the same hurt.', ['gratitude', 'gradual', 'forgiveness']],
-  control: ['On the farm, the son learned what happens when he tries to decide the shape of every branch. The conversation asks what tending might look like for a child who needs care and increasing room to choose.', ['tree', 'nurture']],
-  difficult: ['The son asks his father what it was like to provide for a family when money was tight. The exchange works because he asks about this father’s experience and stays long enough to hear an answer. They also consider what to do when someone will not listen.', ['money', 'mountain']],
-  understand: ['The son remembers being compared to others repeatedly around school and grades. The comparison stayed with him. The episode gives families a specific place to start: ask what a phrase or comparison has meant over time to the person who heard it.', ['comparison', 'innerVoice']],
-  expectations: ['When the son left his city job, his father had to reconsider an idea of success he had invested in and taken pride in. Their account holds room for the disappointment and for what time together on the farm later made possible.', ['moved', 'disappointment']],
-  apology: ['The father’s invitation to tell the truth about his parenting makes a useful distinction: someone can take responsibility for asking and listening, while their child chooses what they are prepared to say. The work after that first conversation is still the parent’s.', ['invitation', 'listening']],
-  trust: ['The father describes acceptance as something he came to experience over time, seeing his son work on the farm and spending ordinary time with him. For someone trying to rebuild trust, a conversation can be followed by one thing the other person can see happening differently.', ['disappointment', 'gradual']],
-  patterns: ['The son calls anger the emotion that gets the lead role for him. The father describes fears that had guided him before he could name them. Both moments give a way into noticing a response before it gets repeated.', ['anger', 'fear']],
-  boundaries: ['They use the image of going around a mountain when a parent refuses to engage. In practical terms, you can decide what to share or how long to talk even if the other person never agrees with your account.', ['mountain', 'noClosure']],
-  'adult-pushback': ['When the speakers consider a parent who refuses to hear criticism, they leave open the possibility of limited contact. Here, the starting point is a limit you can keep if the familiar argument starts again.', ['noClosure']],
-  'adult-contact': ['The conversations distinguish what the son would wish to resolve from what it is realistic to ask of another person. A short call, a period of space, or a change of subject can each be a deliberate choice.', ['silence', 'mountain']],
-  'father-listen': ['When his father asks what his son would say about him honestly, the answer includes both appreciation and hurt. Later, he names what he learned from hearing that his idea of the best was not necessarily his son’s.', ['invitation', 'heard']],
-  'father-advice': ['In their farming example, a tree still needs water, mulch and attention at certain stages. The son also remembers damage from trying to direct how the tree would turn out. The guide below applies that distinction to a conversation about advice.', ['tree', 'nurture']],
-  'mother-space': ['The hosts talk about the ordinary work of maintaining a bond and the father reflects on how a child’s different life can still leave room for closeness. This page applies those observations to a mother’s question about finding a rhythm that both people want.', ['connection', 'disappointment']],
-  'mother-mediator': ['The episode on parental hurt considers who should be involved in a disagreement and who gets heard. This page applies that question to a familiar job some family members take on: carrying messages between people who need to make their own choices about contact.', ['intimidation']],
-  'couple-argument': ['The son notices how readily anger gets the lead role for him. Partners can use that as a prompt to agree on what each will do when the same argument starts, then come back to the original concern when both are ready.', ['anger', 'intimidation']],
-  'couple-family': ['The speakers describe the pressure of providing and the expectations people bring from their families. Partners may have learned very different things about duty. This guide helps make those expectations visible before answering a request together.', ['money', 'gratitude']]
+const relatedEpisode = {
+  distance: 'silence', hurt: 'hurt', healing: 'healing', control: 'control', difficult: 'avoid',
+  understand: 'fear', expectations: 'start-over', apology: 'healing', trust: 'healing',
+  patterns: 'fear', boundaries: 'avoid', 'adult-pushback': 'avoid', 'adult-contact': 'silence',
+  'father-listen': 'control', 'father-advice': 'control', 'mother-space': 'start-over',
+  'mother-mediator': 'hurt', 'couple-argument': 'fear', 'couple-family': 'avoid'
 };
 
-const podcastResourceNotes = {
-  'parent-reflection': ['Try the father’s opening question on paper first: how might your child tell the story of one ordinary evening? Write what they would have seen before putting your reasons beside it.', 'invitation'],
-  'understanding-silence': ['At the end of the film they talk about children who go months without calling. Notice what your mind adds to the length of time between calls, and what you could hear only if the child chose to tell you.', 'silence'],
-  'reaching-out': ['When George recognises that the children wanted more stories and fewer corrections, the focus changes from asking for a call to asking what it would feel like to receive one from him.', 'stories'],
-  'finding-words': ['George’s invitation to hear an honest account is the starting point here. These example lines are written for the site and leave room for the other person to decline.', 'invitation'],
-  'emotional-safety': ['Consider the laughter that quiets when the father arrives. This family scene gives the reading a question to investigate: what can each person say or decline without fear of the response?', 'comingHome'],
-  'intention-impact': ['George’s memory of checking homework shows a practical distinction: taking an interest in a task can feel different when nearly every exchange begins with what is wrong.', 'homework'],
-  'estrangement': ['The speakers imagine several things a long silence might mean. Their conversation illustrates how an absence looks from inside one family, alongside the research below.', 'silence'],
-  'name-the-harm': ['In the opening clip, the father says he had believed control was love. That is his account of intent. Describe the particular words or behaviour before deciding what you need now.', 'loveControl'],
-  'own-account': ['The son brings up a recurring comparison rather than trying to prove every memory. Start with one event you would recognise as serious if a friend described it.', 'comparison'],
-  'name-the-impact': ['The homework example makes the distinction concrete: a parent remembers helping, the child remembers being checked. Try stating the moment and the effect before explaining the whole history.', 'homework'],
-  'readiness': ['Listen for the father’s description of repair as gradual. Before inviting a family meeting, ask whether each person can participate, ask for a pause, or decline.', 'gradual'],
-  'small-repair': ['When the father separates gratitude from a debt, he gives a specific behaviour to change: stop bringing up past sacrifices as the price of being listened to now.', 'gratitude'],
-  'different-timelines': ['The speakers’ different takes on forgiveness make room for a practical point: people can agree to change how they speak before reaching the same understanding of the past.', 'forgiveness'],
-  'guidance-or-control': ['The son describes adding mulch when a tree needs care, then asks what happens if the grower directs every branch. Work through a real decision with that distinction in mind.', 'nurture'],
-  'behind-the-urgency': ['The father names fear of repeating the hardship he knew. Separate the hardship you remember from the situation your child is facing today.', 'fear'],
-  'guidance-research': ['The episode’s tree image is useful as a question about limits and choices. The linked research below gives the concept of psychological control its more specific meaning.', 'tree'],
-  'opening-lines': ['The son asks what his father actually went through rather than asking him to speak for all fathers. Try opening with the one experience you want to understand.', 'money'],
-  'prepare-the-talk': ['The father opened one recording with an unusually big question about how his son would remember him. Your own invitation can be much smaller, with time to answer and permission to come back later.', 'invitation'],
-  'advice-and-listening': ['The son describes academic comparisons as something that kept surfacing. Consider asking what your family member wants you to hear before supplying your own example of what they could do.', 'comparison'],
-  'being-heard': ['When the son finally asks his father how his move felt to him, he names one decision and lets the question stand. Write the one part of your experience you want another person to hear.', 'moved'],
-  'chosen-or-inherited': ['The son describes following a familiar career ladder for years. In this exercise, distinguish the reasons you once inherited from the ones you still value.', 'ladder'],
-  'small-experiment': ['For the son, the farm was a major change. A small experiment can help you learn about your own direction before making a comparable commitment.', 'moved'],
-  'self-directed-choice': ['The father names both disappointment and what he gained in ordinary time with his son. His account gives the research below a concrete question about choice and belonging.', 'disappointment'],
-  'meaningful-apology': ['The son describes why an acknowledgement matters even when talking is uncomfortable. Move one step further by naming the action you can apologise for and the change you can make.', 'acknowledgement'],
-  'say-sorry': ['When the father hears that his idea of the best was sometimes different from what his child needed, the conversation opens up. Try a sentence that acknowledges impact without adding a defence.', 'heard'],
-  'apology-research': ['The father’s invitation to hear the truth can help a listener recognise the difference between asking what happened and offering a repair. The studies below look at how people evaluated the parts of an apology.', 'invitationRepair'],
-  'small-commitments': ['Their conversation about gradual repair suggests one useful measure: choose something the other person can notice in a normal week, even if they are not yet ready for a longer conversation.', 'gradual'],
-  'two-speeds': ['George talks about accepting his son’s decision and then noticing what their time together on the farm afforded. The original decision and a changing relationship each had their own pace.', 'disappointment'],
-  'trust-research': ['The speakers describe the time it takes for familiarity to change. The experiment below addresses a narrower question: what consistent behaviour can show after trust has been broken.', 'gradual'],
-  'map-a-pattern': ['When the son names anger as his first response, he gives himself a pattern he can notice. Pick a recent moment and ask what was happening just before your own response.', 'anger'],
-  'interrupt-the-pattern': ['The discussion of what it means to hold authority gives you a cue to watch for: treating someone’s frustration as proof that they are the problem.', 'authority'],
-  'try-a-replacement': ['The son recalls catching himself giving an order. Rehearse one sentence you can use to make a genuine request, then think about how you will respond if the answer is no.', 'requests'],
-  'communicate-a-limit': ['Going around the mountain may mean ending one subject rather than ending all contact. Decide on something you can follow through on if the conversation returns to it.', 'mountain'],
-  'boundary-phrases': ['The son considers having cordial contact even without closure. Practise naming what contact is possible without promising a kind of closeness you do not want.', 'noClosure'],
-  'guilt-and-limits': ['The distinction between gratitude and debt can help you look at guilt more closely. Which obligation did you actually agree to, and which one had been assumed?', 'gratitude'],
-  'keep-a-limit': ['The episode asks what happens when another explanation makes no difference. Plan one action to take at that point instead of putting your whole decision up for debate again.', 'mountain'],
-  'respond-to-pushback': ['The son leaves room for cordial contact at a distance. Try language that preserves the choice you have already made without requiring the other person’s approval.', 'noClosure'],
-  'choose-contact': ['The late discussion about calls asks us to notice the experience of the person making them. Consider whether the format, frequency or subject of a call makes a difference for you.', 'silence'],
-  'ask-for-space': ['When closure is unavailable, leaving someone space can be a decision in its own right. State the amount of contact you can offer now.', 'noClosure'],
-  'hear-it-out': ['George says hearing his son made him reconsider his own measure of what was best. Start by repeating one thing your child said before speaking about what you intended.', 'heard'],
-  'hear-the-impact': ['The podcast leaves us with two accounts of some of the same years. Practise acknowledging what the other person remembers before asking whether they want to hear your version.', 'impact'],
-  'offer-advice-once': ['The son distinguishes tending the tree from forcing its growth. Ask whether your child needs a listening ear, information, or practical help before you start advising.', 'nurture'],
-  'offer-options': ['Think of one helpful input you can offer without supervising whether the other person takes it. That is the difference this conversation about guidance puts in view.', 'tree'],
-  'agree-on-contact': ['The father remembers the walks and visits made possible by a different routine on the farm. Ask what might work now instead of trying to restore an old form of closeness.', 'disappointment'],
-  'ask-what-fits': ['The hosts notice the ordinary work that sustains attachment over time. Asking what fits your child’s current life can become one small part of that work.', 'connection'],
-  'step-out': ['The hosts discuss whose business a conflict is and who should be heard. Ask which part of the next request belongs to the people who are actually in conflict.', 'intimidation'],
-  'decline-to-carry-it': ['A family member can listen while leaving the next decision with the person who made the request. Check that passing a message would be welcome before getting involved.', 'intimidation'],
-  'plan-a-pause': ['In the episode, anger gets the lead role. Use that observation to pick a cue you both recognise and agree on how either person can ask for a pause.', 'anger'],
-  'pause-then-return': ['The father questions using intimidation to settle conflict. Agree in advance on a quiet way to pause, so neither person has to raise the stakes to be heard.', 'intimidation'],
-  'shared-decision': ['The father names real financial pressure beneath some family decisions. Put actual money, time or caregiving obligations on the table before assuming you agree about duty.', 'money'],
-  'answer-family-pressure': ['When the father rethinks gratitude, he separates a relationship from an assumed debt. As partners, agree what you can offer freely before replying for the household.', 'gratitude']
+const topicEnrichment = {
+  distance: 'Think about a familiar evening. If most exchanges began with unfinished homework, a mistake, or a question about progress, a child may have learned to offer the shortest safe answer. An adult who rarely calls may be responding to what a call has meant in the past. A parent can begin by changing what the next conversation asks of their child.',
+  hurt: 'A parent can remember being available and involved while their child remembers feeling watched or corrected. Give both memories enough detail to understand what happened. If you were the one who was hurt, you can describe the impact before deciding how much you want to understand about the parent’s reasons.',
+  healing: 'Start with a change someone can recognise on an ordinary day. A family may be able to agree that a private story should stay private, even while people remember a painful event differently. Agreement about forgiveness, closeness, or the whole past can take longer, and each person gets a say in whether to pursue it.',
+  control: 'Imagine tending a young tree. It needs care at particular times, and forcing every branch into a preferred shape can damage the growth you were trying to support. With a child, ask which limits meet a present need and which are attempts to secure a future you chose for them.',
+  difficult: 'Ask someone about one experience that belongs to them. “What was it like trying to keep the household going that year?” gives a parent a smaller, clearer question than “Why were you always so hard on us?” The answer may explain something. You can still return to what you need them to hear.',
+  understand: 'Repeated comparisons can teach a child to look for where they fell short before noticing what went well. When you describe that history, choose one phrase or moment you remember. Say how it landed and what kind of response would help you now.',
+  expectations: 'Leaving a respected job, choosing a different place to live, or pursuing a quieter life can feel like losing a family’s investment to one person and finding a direction to another. Make room for both reactions without making your choice conditional on approval.',
+  apology: 'An apology gets clearer when it stops trying to prove how much care came before the harm. Say what you did, acknowledge what the other person has told you about it, and offer a change they can see. They decide how much they want to say or do after that.',
+  trust: 'The small test of a promise arrives later, when there is no difficult conversation happening. If you agreed to ask before sharing private news, the change is whether you ask when someone else wants to know. Keep the commitment specific enough that another person can see it.',
+  patterns: 'A familiar response can start before you know what you are reacting to. Notice the urge to issue an instruction when you could make a request, or the moment anger arrives before you can name the worry underneath it. That is a concrete place to practise something different.',
+  boundaries: 'If someone keeps returning to a subject you have declined to discuss, you can choose what to do next without explaining your whole history again. A boundary becomes useful when it tells you the action you can take, and when you have thought about whether it is safe to take it.',
+  'adult-pushback': 'Pushback can sound like a request for more information while asking you to reopen a decision you have already made. Prepare one answer you can repeat and decide when you will end the exchange. That gives you something to do if a good explanation stops being useful.',
+  'adult-contact': 'Contact has several parts: who initiates it, how long it lasts, where it happens, and what can be discussed. You can change one part without deciding the whole future of the relationship. You can also take space and leave the decision about future contact open.',
+  'father-listen': 'When your child describes a difficult memory, you may recognise the scene and disagree with what it meant. Stay with their meaning long enough to say it back. You can use your own memory later to understand what you were doing, once you have heard what they experienced.',
+  'father-advice': 'A useful offer of help gives the other person an answer they can reasonably say no to. Ask what kind of help they want, and name any part of the decision that affects you directly. Then let their choice stand without fixing it through a second conversation.',
+  'mother-space': 'The routines that once made closeness easy may have suited a different stage of your child’s life. Ask what contact could fit them now, and consider which expressions of care have no expectation of an immediate response.',
+  'mother-mediator': 'Notice the difference between hearing someone out and being expected to relay a complaint, secure an apology, or explain another person’s silence. You can listen to the feeling and decline the job of arranging the outcome.',
+  'couple-argument': 'Every repeated argument has a turn. A request about dishes becomes a verdict about who does more, or a discussion about a visit turns into criticism of one person’s family. Notice that turn and agree on a way to return to the narrower problem.',
+  'couple-family': 'When relatives ask for time, money, or help, each partner may hear a different obligation. Work out what the request costs the household and what saying yes means to each of you. That makes it possible to give an answer you can both stand behind.'
 };
 
-const podcastResourceRewrites = {
+const resourceEnrichment = {
+  'parent-reflection': 'Begin with a detail that matters to the child: the sound of you arriving, the question you asked first, or what happened when they had good news. Try telling that part of the story in plain language before explaining what you hoped to achieve.',
+  'understanding-silence': 'An unanswered message leaves room for several stories. Compare the one you fear with the information you have. You may know their last reply was brief. You do not yet know what they make of the relationship.',
+  'reaching-out': 'Before inviting more contact, change what you are asking the other person to do. A short invitation gives them a choice. A message about how much their silence hurts can make them responsible for your feelings before they have decided whether to talk.',
+  'finding-words': 'Leave one part of the opening deliberately small: name one concern, one invitation, or one acknowledgement. The moment after the first sentence belongs to the other person, including their choice to leave it unanswered.',
+  'emotional-safety': 'Consider a child who can disagree about a rule but learns that speaking frankly costs them warmth or approval. The sensation of being free to speak depends partly on what happens after they do.',
+  'intention-impact': 'A question about homework can mean help is available. If it is the opening to nearly every conversation, the same question can start to feel like an inspection. Look at the pattern of exchanges when thinking about how your care is received.',
+  'estrangement': 'Two people can both remember an old rupture and attach different meanings to a long pause afterwards. Listen for whose perspective a particular account includes, and take care when making guesses about the person who is absent from it.',
+  'name-the-harm': 'Separate the event from the other person’s explanation of it. Write the explanation in a different paragraph, if it belongs on the page at all. That gives you a chance to read your own experience without immediately defending the person who hurt you.',
+  'own-account': 'Name a detail you usually dismiss, such as what you stopped sharing afterwards or whose company you began avoiding. Imagine noticing that change in someone you care about. What would you ask them?',
+  'name-the-impact': 'A sentence about what happened can be followed by a sentence about what you need next time. If the discussion turns towards whether the other person meant to hurt you, you can return to the particular request you came to make.',
+  'readiness': 'A family might agree to have a meal together and still disagree about talking about a painful year. Ask for agreement to the actual subject, as well as a way to stop if someone has had enough.',
+  'small-repair': 'Choose an action that would matter even if nobody thanked you. For example, if you have been sharing someone’s news without their agreement, ask before you share it and accept no without asking them to justify it.',
+  'guidance-or-control': 'Before offering a rule or a plan, name who bears the consequence. A shared expense may need an agreement. A personal choice may simply be one you would make differently. Treating those two situations alike is one way advice can become pressure.',
+  'behind-the-urgency': 'Fear about money or status can make one path look like the only responsible one. Describe which risk is still present in your child’s life and which one comes from the past you are trying to keep from repeating.',
+  'guidance-research': 'When a rule invites a question or a disagreement, it leaves a different kind of room than a rule that makes a child prove their affection through obedience. Consider the response to questioning as well as the rule itself.',
+  'opening-lines': 'Avoid choosing an opening that requires the other person to agree with your whole account before they can listen. Try a single event, followed by a question they can answer from where they were sitting.',
+  'prepare-the-talk': 'Agree only to the conversation you are actually ready to have. If you want to talk about why an invitation changed, leave old disagreements about holidays and care commitments for another time.',
+  'being-heard': 'Decide whether you want a listener, a change of behaviour, or help thinking about a decision. Saying which one you need before you tell the story can stop a well-meant answer from taking the conversation somewhere else.',
+  'chosen-or-inherited': 'Wanting a stable income can be a value you share with your family, even when you disagree about the work that would provide it. Separate the thing that matters to you from the single route someone else imagines for getting there.',
+  'small-experiment': 'Pick an experiment that produces information. A trial shift, a weekend project, or a conversation with someone who chose a similar path can teach you more than rehearsing the argument you expect at home.',
+  'self-directed-choice': 'A person can respect what a parent invested in and still ask what they would choose with the experience they have today. Consider where responsibility ends and approval begins.',
+  'meaningful-apology': 'Listen for a sentence that names something you did. If your draft mainly describes how much you gave or how hard you had it, keep that part for a different conversation. Make the repair something you can carry out yourself.',
+  'say-sorry': 'The apology can stay on the table if someone is not ready to welcome it. Continue to do what you said you would change, and give them room to decide whether they want to speak about it again.',
+  'apology-research': 'A useful test of your wording is whether someone can tell what you recognise and what you will do about it. Their response remains a decision they get to make.',
+  'small-commitments': 'Make the agreement specific enough to happen on an ordinary day. “Next time someone asks, I will tell them it is yours to share” is easier to live out than a promise that the relationship will always feel different.',
+  'trust-research': 'If trust was broken around information, money or showing up, keep the new commitment close to that area. Improvements elsewhere may be welcome without answering the concern the person still has.',
+  'map-a-pattern': 'Try writing down what you would have said in the house where you grew up. Then describe the person in front of you now and what they were actually asking. The distance between those two accounts can help you spot the reaction you inherited.',
+  'interrupt-the-pattern': 'Pay attention when you start treating someone’s frustration as evidence that they are the problem. Change one move by saying what you are doing in the exchange and asking whether they want to continue.',
+  'try-a-replacement': 'Practise turning one command you often use into a genuine request. Include how you will respond to a different answer. Without that second part, your new phrasing can still carry the old expectation.',
+  'communicate-a-limit': 'Before naming the limit, choose what happens if it is crossed. Leaving the conversation or declining the invitation ordinarily belongs to you. Agreeing that the limit is fair belongs to the other person.',
+  'boundary-phrases': 'You can keep a kind tone and give a clear answer. Say what you will do next, such as calling tomorrow or changing the subject. You can repeat that answer without reopening the reason for it.',
+  'guilt-and-limits': 'Ask what you have actually promised. Feeling guilty may point to an old expectation. If there is a real commitment in the situation, you can honour it or discuss changing it directly.',
+  'keep-a-limit': 'Practise the moment after the first answer. If you are asked again, repeat the limit once and follow through on the action you chose. That is often where the old negotiation would restart.',
+  'respond-to-pushback': 'The second answer can be shorter than the first. If someone already knows why you chose the limit, repeating every reason can give the impression you are inviting them to decide it with you.',
+  'choose-contact': 'Start with one variable. A call rather than a visit, thirty minutes rather than a full afternoon, or fewer personal subjects may give you a form of contact you can evaluate. Taking space is also a possible choice.',
+  'ask-for-space': 'Be clear about whether you want them to wait until you reach out, or whether you are inviting contact in a different form. Avoid giving a date you feel forced to keep if your answer is still uncertain.',
+  'hear-it-out': 'Use one sentence to check that you have heard what they meant. If they correct you, repeat the correction before adding your explanation. That tells them they can affect how you understand the exchange.',
+  'hear-the-impact': 'Even when you remember it differently, you can reflect the effect the other person is describing. Ask whether they want to talk further before giving the reasons you remember.',
+  'offer-advice-once': 'If your child says they want a listening ear, pause before turning the answer into a plan. If money or a shared responsibility is affected, name that separately so your concern has a clear boundary.',
+  'offer-options': 'Limit yourself to options you can genuinely leave with the other person. If only one answer is acceptable to you, name your constraint directly instead of presenting the exchange as a choice.',
+  'agree-on-contact': 'Ask about a routine in concrete terms. They may be able to say whether Sunday lunches still work before they can answer a bigger question about needing space. Leave room for them to suggest something else.',
+  'ask-what-fits': 'One short invitation works best when it leaves the timing and the answer open. If they do not respond, give the offer time instead of sending a follow-up that asks them to reassure you.',
+  'step-out': 'Before agreeing to help, listen for the job inside the request. Comforting someone, repeating their complaint, and securing a reply are three different roles. Choose the one you can take on without crossing anyone’s boundaries.',
+  'decline-to-carry-it': 'When you decline to relay a message, protect the privacy of what you were told. You can say you are available to listen without reporting back to the rest of the family.',
+  'plan-a-pause': 'Choose a cue either of you can name before the argument becomes personal. During the pause, let the other person have space. When you return, check whether you are both ready before starting on the original issue.',
+  'pause-then-return': 'Say which conversation you intend to return to and when you are likely to be available. If either person can no longer speak freely or step away, put the shared exercise aside.',
+  'shared-decision': 'Give the request a number or a date where possible. A monthly payment, a weekend visit, and a commitment to care for someone indefinitely are different decisions. Put the actual commitment in words before trying to agree.',
+  'answer-family-pressure': 'Try drafting the reply without making one partner the obstacle. If you have agreed to a short visit, give the time you can offer. If you have not agreed yet, say when you expect to have an answer.'
+};
+
+const resourceRewrites = {
   'parent-perspective': {
-    summary: 'George Chacha remembers coming straight home from work and realises what his children may have experienced in the hours he was there.',
+    title: 'The parent’s world',
+    summary: 'When providing, guiding and being present still leave a child feeling that there was little room to be heard.',
     body: [
-      'George Chacha remembers coming straight home after work. Relatives sometimes thought he spent too much of the evening at home. To him, the fact that he went home mattered: he wanted to be present with his children. He remembers helping with homework and sometimes getting into the kitchen. Those were visible ways to show up for a family.',
-      'In a later conversation, he stops himself over the phrase “quality time.” A great deal of the time he spent with his children was spent checking work: had they finished it, and had they done it properly? In the episode about children who stop talking to their fathers, he remembers what they wanted in those same evenings. They wanted to laugh, tell stories, and hear stories from him. He sees that he often used the time to find faults.',
-      'That puts the two memories together. A father can be proud he went straight home and a child can remember bracing when he arrived. The detail we can learn from is what happened between arriving and going to bed. Who decided what to talk about? What happened when a child had an answer the father did not expect?',
-      'George also describes fears he could name more clearly later: that his children might inherit the hardships he had known, or that he would fail them if he did not prepare them well enough. Those fears give his younger self a history. They leave his adult children free to describe what his way of preparing them cost.',
-      'If calls are rare now, it may help to think about the conversation your child would expect on the other end. Before sending another message, remember a time when they brought you news you did not approve of. How did you respond? What would make the next conversation feel different for them?'
-    ],
-    moments: ['homework', 'stories', 'fear']
+      'A parent can spend a whole working day making sure the family has what it needs and come home ready to help again. There is homework to check and a mistake to put right. From inside that evening, asking about school may be the most familiar way to show interest. A child who was hoping to tell a story may learn that their parent is available mainly when something needs fixing.',
+      'That difference can be hard to see while everyone is young. A parent is watching what the child will need later: a good education, the ability to support themselves, a way through difficulties the parent knew too well. The child is also watching the relationship they have today. Can they bring home good news and enjoy it for a moment? Can they admit they are frightened before being told how to be stronger?',
+      'A parent’s own history can explain why an uncertain choice feels urgent. If they grew up with few chances, a child turning away from a secure path may feel frightening. A useful distinction is between a danger the child is facing now and a fear the parent remembers. Naming the fear makes it easier to offer help while leaving room for the child to have a different plan.',
+      'If contact has become rare, try remembering one ordinary visit or call from the child’s side. What did you ask first? What happened when they answered in a way you had not expected? If they welcome contact, try an exchange with no advice attached. Ask about something they care about and stay with their answer.',
+      'If they have asked for space, giving it is part of the change. Use that time to think about what you want to make possible in a future conversation, even if it never happens. You can practise listening and carrying your own disappointment without asking them to take care of it.'
+    ]
   },
   'child-perspective': {
-    summary: 'The son looks back on comparison, correction and the parts of himself he learned to keep out of family conversations.',
+    title: 'The adult child’s world',
+    summary: 'What it can feel like to stay connected when family conversations keep turning into comparisons, advice or a test of loyalty.',
     body: [
-      'When the son talks about being compared at school, he explains that he remembers a pattern. It was there when his father came to school and when they spoke about academics at home. A parent might recall the single comparison they meant as encouragement. A child might recall how often the same exchange happened, especially when they had already tried hard.',
-      'The father and son later describe the words as a voice that can stay with someone. In their conversation it is a metaphor: the parent’s evaluation can become part of how the adult child talks to himself when deciding whether he deserves to try something. The son brings that history up to show where the response came from.',
-      'That history helps explain why more conversation is an ambiguous offer. A call can mean news about the family, a chance to share something good, or another occasion to defend a choice. The son was eventually able to ask his father how it felt to watch him leave his city job. That became possible between these two people. Other adult children may need a different kind of contact or may choose to take space.',
-      'If you recognise a piece of this story, consider one practical question: what would you have to be able to say freely for a conversation to feel worthwhile to you? You can decide what you share while you are still working out what contact, if any, you want.'
-    ],
-    moments: ['comparison', 'innerVoice', 'noClosure']
+      'You can love someone and still brace for their call. A familiar question about school, work or your plans may sound ordinary to anyone overhearing it. You hear the answers that used to follow: how somebody else was doing, what you should have chosen, or which part of your good news did not go far enough.',
+      'When the exchanges recur, you might start editing what you tell the family. You mention the result without saying how much you enjoyed the work. You keep the uncertain parts private because every uncertainty tends to become somebody else’s plan. By the time you are an adult, even a quiet conversation may carry the memory of the old routine.',
+      'Try separating the conversations you would still like to have from the ones you find yourself avoiding. A walk, a short call or a visit on your own terms may feel possible. A discussion about the career you chose may be a subject you do not want to share at the moment. You can make a choice about that subject without deciding the entire relationship at once.',
+      'If you do speak, ask yourself what you need most from one conversation. Being heard, getting an apology, and changing a shared arrangement are different requests. Start with the one you can put into words and decide in advance how you will respond if the other person cannot meet it.'
+    ]
   },
   'different-timelines': {
-    summary: 'The podcast gives an example of care that begins to change before two people agree about forgiveness or the past.',
+    summary: 'One family member may be ready to speak about the past while another is ready to change only what happens next.',
     body: [
-      'The father recalls an impulse to ask why a child is complaining when the parent had it much harder. Later he questions the premise that children owe gratitude for having been raised. That shift takes some work away from the child: they can speak without first proving they appreciate their upbringing.',
-      'In the same conversation, the father and son explore forgiveness from different angles. Even when their language sounds close, they are not necessarily describing the same experience. It can help a family ask which changes can start now and which choices belong to another person.',
-      'A first change could be as modest as hearing a memory without answering it with a harder memory of your own. The person who brought it up decides whether they want to share more. The person listening can keep practising, even after a quiet conversation.'
-    ],
-    moments: ['gratitude', 'gradual', 'forgiveness']
+      'A person who has been preparing to talk may arrive with years of thought behind them. Their sibling or parent may have heard about the problem last week. Acknowledging the different starting points lets people be clearer about what they are ready to take part in today.',
+      'Someone can begin acting differently before either person knows what a reconciliation would look like. If a relative has had personal news shared without permission, there is a clear change to make today. Agreement about what that incident says about the relationship can come later if both people want to discuss it.',
+      'Before asking for a longer conversation, say what you are taking responsibility for and ask how much the other person wants to talk about. Their decision to wait can coexist with your decision to start changing how you behave.'
+    ]
   },
   'advice-and-listening': {
-    summary: 'School comparisons and plans for success show how a parent’s intended help may land as another demand.',
+    summary: 'Advice can be intended as care and heard as a judgement when someone has come to be understood.',
     body: [
-      'In one episode, the son returns to comparisons he remembers from school. In another, the father says he had already painted a picture of success and made decisions intended to get his children there. Together the memories show why a parent giving advice and a child hearing a judgement can both believe they understood the conversation.',
-      'For the father, providing a plan was part of taking his responsibilities seriously. For the son, one more plan could sound like a verdict on the person he was becoming. When he asks about leaving the city, he wants his father to tell him what the decision was like to witness. That is a request to hear his father’s experience rather than to receive a plan for his future.',
-      'Try asking what kind of response the person wants before providing one. If you are asking to be heard, you can say how much of the story you want to tell now. If you are listening, let the answer shape what you do next.'
-    ],
-    moments: ['comparison', 'picture', 'moved']
+      'A parent may hear uncertainty and reach for a plan because a plan is something they can offer. The adult child may hear that answer against a long history of being corrected or compared. If they are already unsure how their choice will land, advice arriving first can feel like confirmation that their own judgement is in doubt.',
+      'Give the exchange a moment to settle before solving it. If you are the listener, ask whether the person wants you to listen or help think about options. If you are the one who has brought a difficult subject, say what you are ready to hear and which parts of the decision you are keeping for yourself.',
+      'When they do want advice, ask what they have already considered. It can turn an encounter about what they should have known into a discussion of the situation they are actually in.'
+    ]
   },
   'two-speeds': {
-    summary: 'A father’s idea of his son’s future changed slowly, through time together on the farm.',
+    summary: 'The person making a change feels the effort now. The person deciding whether to trust it is also remembering what happened before.',
     body: [
-      'George describes his pride in seeing his son on television. When his son left the job, he felt the loss of a future he had pictured. His account becomes more specific when he talks about the months afterwards: seeing his son work on the farm, visiting, and finding pleasure in ordinary time together.',
-      'One person may experience a change of direction as gaining room to breathe. The other may experience it as losing something, then gradually discover another way to stay connected. Neither experience tells us how quickly the relationship should change.',
-      'The lesson to borrow is small enough to repeat: give the other person some actual time, without using that time to check whether they are coming back to the future you imagined.'
-    ],
-    moments: ['disappointment', 'gradual']
+      'One person can look back on a difficult week and be proud they kept their word. The other can notice the same effort and still think about earlier promises that faded once the subject stopped being urgent. Both people are describing something that matters to the next decision they make.',
+      'If you are making the change, keep it specific enough to continue without an audience. A person who is still deciding whether the new pattern will last should be able to notice it later, on an ordinary day, without being asked to reward it with trust.',
+      'If you are on the other side, you can recognise a change while keeping the amount of contact that feels right today. Appreciation and readiness do not have to arrive at the same time.'
+    ]
   }
 };
