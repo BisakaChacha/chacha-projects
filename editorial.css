@@ -207,6 +207,7 @@ textarea { resize: vertical; }
 .role-group h3 { margin-bottom: .25rem; }
 .topic-next { max-width: 63ch; margin: 1rem 0 1.5rem; padding: .85rem 1rem; background: var(--soft); border-left: 3px solid var(--olive); }
 .topic-next p { margin: .25rem 0 .75rem; }
+.topic-next .worksheet-topic-link, .worksheet-topic-link { margin: .9rem 0 0; }
 .resource-footer { margin-top: 1.5rem; padding-top: .85rem; border-top: 1px solid var(--line); }
 .podcast-aside {
   margin: 1rem 0 1.75rem;

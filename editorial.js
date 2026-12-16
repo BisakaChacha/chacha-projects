@@ -107,6 +107,26 @@ function area(title, content) {
   return '<section class="area"><h2>' + title + '</h2>' + content + '</section>';
 }
 
+const worksheetHref = world => 'worksheets/' + world.id + '.pdf';
+const worksheetsLink = person => '<a href="' + forRole('worksheets', person) + '">Browse printable worksheets</a>';
+
+function worksheetLink(world, label) {
+  return '<a href="' + worksheetHref(world) + '" download>' + label + '</a>';
+}
+
+function worksheetsPage(person) {
+  const cards = worldsFor(person).map(world => {
+    const plan = worksheetPlans[world.id];
+    return '<article class="resource-card">' + tag(world.theme) + '<h3>' + plan.title + '</h3><p>' + plan.intro + '</p>' +
+      '<p>' + worksheetLink(world, 'Download PDF: ' + plan.title) + '</p><p><a href="' +
+      forRole('topic/' + world.id, person) + '">Explore the topic</a></p></article>';
+  });
+  return crumb(person ? personLink(person) : resourcesLink, 'Printable worksheets') +
+    pageIntro('Resources', 'Printable worksheets', [
+      'Choose a one-page PDF with writing space, a line you can try, and links to the podcast moments and research behind it.'
+    ]) + roleChooser(person, 'worksheets') + grid(cards, 'three');
+}
+
 function perspectiveCards() {
   return grid(perspectives.map(person =>
     '<article class="person-card"><a href="#person/' + person.id + '"><img src="' + person.id + '.jpg" alt="" loading="lazy">' +
@@ -131,7 +151,7 @@ function homePage() {
     '<img src="hero.jpg" alt="Illustrative father and son in conversation"></div>' +
     area('Choose a perspective', perspectiveCards()) +
     area('What are you navigating?', worldList(editorialWorlds.slice(0, 6)) + '<p class="library-link">' + worldsLink + '</p>') +
-    area('Find a resource', formatLinks()) +
+    area('Find a resource', formatLinks() + '<p class="library-link">' + worksheetsLink() + '</p>') +
     area('From the Journal', grid(podcastStories.slice(0, 3).map(story => storyCard(story)), 'three') +
       '<p class="library-link"><a href="#journal">Explore the Journal</a></p>') +
     area('From the podcast', grid(episodes.slice(0, 3).map(episode => episodeCard(episode)), 'three'));
@@ -166,7 +186,8 @@ function topicPage(world, person) {
   return crumb(person ? personLink(person) : worldsLink, world.theme) +
     '<div class="world-hero"><div>' + pageIntro(world.theme, world.question, world.intro) +
     '<div class="topic-next"><strong>Try this first</strong><p>' + first.summary + '</p><a class="button" href="' +
-      forRole('resource/' + world.id + '/' + first.id, person) + '">' + first.title + '</a></div></div>' + jumpLinks + '</div>' +
+      forRole('resource/' + world.id + '/' + first.id, person) + '">' + first.title + '</a>' +
+      '<p class="worksheet-topic-link">' + worksheetLink(world, 'Download topic worksheet (PDF)') + '</p></div></div>' + jumpLinks + '</div>' +
     podcastAside('From the podcast', podcastNote, moments) +
     '<div class="world-sections">' + world.sections.map(group => topicSection(world, group, person)).join('') + '</div>' +
     (world.closing ? '<p class="closing-note">' + world.closing + '</p>' : '') +
@@ -195,7 +216,8 @@ function topicSection(world, group, person) {
 function resourcesPage(type, person) {
   return (person ? crumb(personLink(person), 'Resources') : crumb('Resources')) + pageIntro('Resource library', 'Find something you can use.', [
     'Find a guide, an opening line, another perspective or a research reading. Filter by the kind of help you want or by a question.'
-  ]) + roleChooser(person, 'resources', type && Object.hasOwn(formats, type) ? 'resources/' + type : 'resources') +
+  ]) + '<p class="library-link">' + worksheetsLink(person) + '</p>' +
+  roleChooser(person, 'resources', type && Object.hasOwn(formats, type) ? 'resources/' + type : 'resources') +
   '<div class="filters library-filters"><div><label for="resource-format">Resource format</label><select id="resource-format"><option value="">All formats</option>' +
   Object.entries(formats).filter(([key]) => key !== 'episode').map(([key, [, title]]) =>
     '<option value="' + key + '"' + (type === key ? ' selected' : '') + '>' + title + '</option>').join('') +
@@ -243,6 +265,7 @@ function resourcePage(entry, person) {
     '<article class="reading">' + pageIntro(adapted ? 'Perspective from the podcast' : formats[type][0], entry.title, [adapted?.summary || entry.summary]) + visual + quote +
     '<div class="reading-body">' + paragraphs(adapted?.body || entry.body) + (type === 'research' ? activity + podcast : podcast + activity) +
     (entry.takeaway ? '<p class="closing-note">' + entry.takeaway + '</p>' : '') + '</div>' +
+    '<p class="worksheet-topic-link">' + worksheetLink(world, 'Download topic worksheet (PDF)') + '</p>' +
     '<div class="resource-footer"><a href="' + forRole('topic/' + world.id + '/' + type, person) + '">Back to ' + world.theme.toLowerCase() +
     '</a> · <a href="' + forRole('resources', person) + '">Browse the library</a></div></article>';
 }
@@ -273,7 +296,7 @@ function perspectivePage(person) {
     '<div class="role-quick"><div>' + tag('A place to start') + '<h2>' + first.title + '</h2><p>' + first.summary + '</p></div><a class="button" href="' +
     forRole('resource/' + first.world.id + '/' + first.id, person) + '">Open the guide</a></div>' +
     area('Questions you may be exploring', groups) +
-    '<p class="library-link"><a href="' + forRole('resources', person) + '">Browse resources for this perspective</a></p>';
+    '<p class="library-link"><a href="' + forRole('resources', person) + '">Browse resources for this perspective</a> · ' + worksheetsLink(person) + '</p>';
 }
 
 function perspectivesPage() {
@@ -403,6 +426,7 @@ function render(navigate = false) {
   else if (page === 'questions') markup = questionsPage(person);
   else if (page === 'topic' && world) markup = topicPage(world, person);
   else if (page === 'resources') markup = resourcesPage(id, person);
+  else if (page === 'worksheets') markup = worksheetsPage(person);
   else if (page === 'conversations') markup = conversationsPage(person);
   else if (page === 'item' && episodeById.has(id)) markup = episodePage(episodeById.get(id), person);
   else if (page === 'person' && person) markup = perspectivePage(person);
@@ -423,7 +447,7 @@ function render(navigate = false) {
 
   const heading = app.querySelector('h1');
   document.title = page === 'home' ? 'The Chacha Project' : heading.textContent + ' | The Chacha Project';
-  const currentTab = { topic: 'questions', resource: 'resources', item: entry ? 'resources' : 'conversations', person: 'perspectives' }[page] || page;
+  const currentTab = { topic: 'questions', resource: 'resources', worksheets: 'resources', item: entry ? 'resources' : 'conversations', person: 'perspectives' }[page] || page;
   document.querySelectorAll('header a').forEach(link => {
     const target = link.getAttribute('href').slice(1).split('?')[0];
     if (['questions', 'resources', 'conversations', 'journal'].includes(target)) link.href = forRole(target, person);
