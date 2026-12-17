@@ -6,6 +6,8 @@ For family members who want to address one difficult subject together. Use these
 ### Get agreement privately
 Ask each person whether they want to talk, which subject they agree to discuss and how they would prefer to do it. A group message can make it harder to decline. If there is intimidation, violence, or fear of retaliation, seek individual support before considering a joint discussion.
 
+Someone can agree to talk about a practical problem and decline to revisit the family’s history. Keep their choice available.
+
 ? Who has freely agreed? What seems difficult or unsafe to say in the proposed setting?
 
 ### Choose something small enough to change
@@ -36,6 +38,8 @@ You may still agree to an arrangement. If someone wants to end the conversation,
 
 ### Follow up once
 Arrange a check-in when that is welcome. Review what happened in ordinary life. Avoid using a check-in as a way to insist on a second conversation about the original event.
+
+If an agreement is broken, name the incident in plain words and decide whether to try a narrower change or keep the matter private for now.
 
 ? What would count as keeping our agreement? Who will check, when, and how?
 

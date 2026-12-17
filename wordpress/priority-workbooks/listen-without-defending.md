@@ -19,6 +19,8 @@ Pick a phrase that accurately reflects what they said. Ask whether you heard it 
 ### Worked example
 “You stopped telling me about your marks because I checked them in front of everyone. Have I understood you?” If you are corrected, give a second answer that reflects the correction before discussing your own memory.
 
+If they say they stopped because you laughed when they objected, reflect that part back. “It was the way I laughed when you asked me to stop. I hadn’t understood that.”
+
 ? Write a reply that names their account in one sentence. What question could I genuinely listen to an answer to?
 
 ### If you need a pause
@@ -36,6 +38,8 @@ You can change what you share with relatives or how you react to disagreement. Y
 
 ### Review evidence
 At the end of a week, name one moment when you kept the change and one when it was difficult. What will you do when you notice yourself returning to the old response?
+
+If someone asks why your child has been quiet, think about what you may share without asking the child to explain themselves again.
 
 ? Pick a date to review. Write the behaviour you want to be able to recognise that day.
 

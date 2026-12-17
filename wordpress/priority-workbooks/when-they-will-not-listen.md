@@ -24,6 +24,8 @@ Think through three versions. You can ask for a small change in how you talk, se
 ### An update and a limit
 “I’ve decided to apply. I’m telling you because I want you to know. I’m keeping the details private for now.” When the discussion returns to advice, repeat what you are willing to share once.
 
+If they call you ungrateful, you might say, “I value what you did. I still want to decide how much of this I discuss today.” If the exchange keeps circling, stop when you can safely do so.
+
 ? Draft a brief update. Which detail would I keep to myself to feel comfortable sending it?
 
 ## 3. Make a plan for after the conversation
@@ -31,6 +33,8 @@ If you decide to speak, write down how you will stop. If you decide to say nothi
 
 ### After dismissal
 Recall what you were trying to do. Assess whether the request was clear and whether there was room for the other person to respond. If they were unable or unwilling to listen, their reaction is information for your next decision.
+
+Consider what contact would still feel workable. A short call about ordinary news may suit you for now. You might also decide to leave the next exchange alone.
 
 ? Who could I talk with? What will I do if my parent tries to reopen the subject before I am ready?
 

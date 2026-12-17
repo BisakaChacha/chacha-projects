@@ -11,6 +11,8 @@ Begin with the thing you did, then with what your child has said about its impac
 ### Decide whether contact is welcome
 Look at their last request. If contact remains welcome, ask whether they would like to hear or read the apology. If they decline, do the part of the repair that depends on you.
 
+Give yourself a place to carry regret while you wait. Ask a trusted person to hear you privately rather than going through them to reach your child.
+
 ? What have they said about contact? What repair can I make privately if they do not want an exchange?
 
 ## 2. Make a short apology and offer a repair
@@ -31,6 +33,8 @@ They might welcome the apology, say it addresses only part of the harm, ask for 
 
 ### If they name something else
 Listen long enough to hear the new information. You may need another conversation, or you may be able to agree to one further change now, if they want that.
+
+“I’m sorry I expected that this would cover it all. I can hear more if you want to tell me.” If they want things to stop there, let the change continue without asking them to discuss it again.
 
 ? Write how I will answer if they disagree with my account. Write what I will do if I receive no reply.
 

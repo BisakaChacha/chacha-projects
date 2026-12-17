@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = path.resolve(process.argv[2] || '..');
+const applyAudienceRevision = require('./audience-edits.cjs');
 const seed = path.join(__dirname, 'chacha-core', 'seed');
 const media = path.join(seed, 'media');
 const read = file => fs.readFileSync(path.join(source, file), 'utf8');
@@ -121,6 +122,13 @@ function workbook(id,title,summary,worlds,dir,basename) {
   const pdf = path.join(dir,basename+'.pdf');
   fs.copyFileSync(pdf,path.join(media,filename+'.pdf'));
   fs.copyFileSync(sourceFile,path.join(media,filename+'.txt'));
+  const {content,notes}=printReading(sourceFile);
+  records.push({key:workbookKey(id),type:'chacha_resource',slug:filename,title,summary,content,
+    terms:classes(worlds,[...new Set(worlds.flatMap(peopleFor))],'workbook'),downloads:[filename+'.pdf',filename+'.txt'],
+    meta:{sources:notes},links:{related:worlds.map(worldKey)}});
+}
+
+function printReading(sourceFile) {
   const lines = fs.readFileSync(sourceFile,'utf8').split(/\r?\n/).slice(1);
   const notes = [];
   const blocks = lines.filter(Boolean).map(line=>{
@@ -131,9 +139,7 @@ function workbook(id,title,summary,worlds,dir,basename) {
     if (line.startsWith('? ')) return custom('<p><strong>'+esc(line.slice(2))+'</strong></p>');
     return paragraph(line);
   });
-  records.push({key:workbookKey(id),type:'chacha_resource',slug:filename,title,summary,content:join(...blocks),
-    terms:classes(worlds,[...new Set(worlds.flatMap(peopleFor))],'workbook'),downloads:[filename+'.pdf',filename+'.txt'],
-    meta:{sources:notes},links:{related:worlds.map(worldKey)}});
+  return {content:join(...blocks),notes};
 }
 for (const [id,[title,summary]] of Object.entries(data.workbooks)) workbook(id,title,summary,[id],path.join(source,'workbooks'),id);
 const priorities = path.join(__dirname,'priority-workbooks');
@@ -171,7 +177,26 @@ const audienceCatalog = Object.fromEntries(audiences.map(a=>[a.id,{
   image:a.image||a.id+'.jpg', start:[resourceKey(...a.firstStep)], groups:a.groups.map(([title,ids])=>[title,ids.map(worldKey)])
 }]));
 const navigation = ['perspectives','questions','conversations','journal','resources','our-story','get-involved'];
-fs.writeFileSync(path.join(seed,'catalog.json'),JSON.stringify({terms,records,navigation,audiences:audienceCatalog},null,2)+'\n');
+const catalog = {terms,records,navigation,audiences:audienceCatalog};
+applyAudienceRevision(catalog,{esc,heading,paragraph,custom,join,classes});
+for (const id of ['control','expectations','trust']) {
+  const record=records.find(record=>record.key===worksheetKey(id));
+  const sourceFile=path.join(__dirname,'audience-worksheets',id+'.md');
+  const {content,notes}=printReading(sourceFile);
+  const pdfName='worksheet-'+id+'.pdf', editableName='worksheet-'+id+'.txt';
+  fs.copyFileSync(sourceFile,path.join(media,editableName));
+  fs.copyFileSync(sourceFile.replace(/\.md$/,'.pdf'),path.join(media,pdfName));
+  record.title=fs.readFileSync(sourceFile,'utf8').split(/\r?\n/,1)[0].slice(2);
+  record.content=content;
+  record.downloads=[pdfName,editableName];
+  record.meta={sources:notes};
+  record.origin='Audience-informed editorial review draft';
+}
+for (const id of ['apologise-to-your-child','first-honest-conversation','listen-without-defending','when-they-will-not-listen']) {
+  const record=records.find(record=>record.key===workbookKey(id));
+  record.origin='Audience-informed editorial review draft';
+}
+fs.writeFileSync(path.join(seed,'catalog.json'),JSON.stringify(catalog,null,2)+'\n');
 const csvLine = fields => fields.map(field => '"' + String(field ?? '').replaceAll('"','""') + '"').join(',');
 const inventory = [csvLine(['Type','Title','Slug','Stable ID','Format','Concerns','Audiences','Series','Editorial status','Download files'])];
 for (const record of records) {

@@ -7,5 +7,6 @@ booklets = Path(__file__).resolve().parent
 phase_two = Path(sys.argv[1]).resolve()
 build = runpy.run_path(str(phase_two / "generate-workbooks.py"))["build"]
 
-for source in sorted(booklets.glob("*.md")):
-    build(source)
+for directory in (booklets, booklets.parent / "audience-worksheets"):
+    for source in sorted(directory.glob("*.md")):
+        build(source)
