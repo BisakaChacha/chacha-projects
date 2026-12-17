@@ -26,7 +26,10 @@ foreach (['chacha_topic'=>['father-listen','distance'],'chacha_perspective'=>['f
     chacha_import_result(wp_set_object_terms($id,$terms,$tax));
 }
 chacha_verify(get_post_status($id)==='draft' && !chacha_visible([$id]),'The test resource begins as a draft and stays out of public recommendations.');
-$contributor=chacha_import_result(wp_insert_user(['user_login'=>'chacha-check-contributor','user_pass'=>wp_generate_password(),'role'=>'contributor']));
+$contributor=get_user_by('login','chacha-check-contributor');
+$contributor=$contributor?$contributor->ID:chacha_import_result(wp_insert_user([
+    'user_login'=>'chacha-check-contributor','user_pass'=>wp_generate_password(),'role'=>'contributor',
+]));
 chacha_verify(!user_can($contributor,'publish_posts') && !user_can($contributor,'edit_post',$id),
     'A Contributor cannot publish posts or edit another author’s resource.');
 chacha_import_result(wp_update_post(['ID'=>$id,'post_status'=>'publish'],true));
@@ -85,8 +88,9 @@ chacha_verify((int)chacha_meta($essay,'downloads')[0]===$attachment,'A media att
 $menu=wp_get_nav_menu_object('Chacha main navigation');
 $entry=wp_get_nav_menu_items($menu->term_id)[0];
 chacha_import_result(wp_update_nav_menu_item($menu->term_id,$entry->ID,['menu-item-object-id'=>$entry->object_id,'menu-item-object'=>'page',
-    'menu-item-type'=>'post_type','menu-item-title'=>'Explore perspectives','menu-item-status'=>'publish']));
-chacha_verify(wp_get_nav_menu_items($menu->term_id)[0]->title==='Explore perspectives','The primary menu can be edited through native WordPress navigation.');
+    'menu-item-type'=>'post_type','menu-item-title'=>'Explore perspectives','menu-item-status'=>'publish','menu-item-position'=>$entry->menu_order]));
+$menu_items=wp_list_pluck(wp_get_nav_menu_items($menu->term_id),'title','ID');
+chacha_verify($menu_items[$entry->ID]==='Explore perspectives','The primary menu can be edited through native WordPress navigation.');
 
 file_put_contents('/wordpress/wp-content/uploads/chacha-verification.json',wp_json_encode($checks,JSON_PRETTY_PRINT));
 echo implode("\n",$checks);

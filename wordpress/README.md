@@ -6,6 +6,8 @@
 
 Let Playground finish installing, then use the website as you would any WordPress site. The **Dashboard** link in the main navigation opens the demonstration WordPress admin in the same session. The black WordPress toolbar also connects the dashboard and the front of the site.
 
+If the hosted Playground stops at **Preparing WordPress**, download [the installation bundle](https://raw.githubusercontent.com/BisakaChacha/chacha-projects/feature/v3-wordpress-prototype/wordpress/chacha-playground.zip). Use the Studio instructions below or, with Node.js available, run `npx @wp-playground/cli server --blueprint=chacha-playground.zip --port=9418` from the download directory. Open `http://127.0.0.1:9418/` once the local server reports that WordPress is ready.
+
 The launch link opens a new copy in the current browser. Inside Playground, use the site panel to store that copy permanently in browser storage. For a portable backup, export it as a ZIP. An exported WordPress site contains your database and all edits. The installation bundle on GitHub starts from the original review catalog. [Playground storage and export](https://developer.wordpress.org/playground/handbook/web-instance/)
 
 ## Publishing guide
@@ -39,4 +41,4 @@ The source catalog uses Phase Two commit [13fab619](https://github.com/BisakaCha
 
 The packaged importer keys records by stable identifiers and creates relationships in a second pass. Re-running the import preserves edited records, curated lists and menu changes. A partial install can resume unfinished records. Existing draft or trashed records stay in their current status. If new approved material needs to replace an existing record, use the editor. Manual imports default to drafts. Playground explicitly publishes review copies inside its test environment.
 
-See [the editorial inventory and audit](EDITORIAL.md) and [the verification script](verify.php). The Blueprint follows the [bundled resource format](https://developer.wordpress.org/playground/blueprints/bundles/).
+See [the editorial inventory and audit](EDITORIAL.md) and [the verification results](TESTING.md). The Blueprint follows the [bundled resource format](https://developer.wordpress.org/playground/blueprints/bundles/).

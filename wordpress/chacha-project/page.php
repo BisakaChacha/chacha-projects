@@ -1,7 +1,7 @@
 <?php
 get_header();
 while (have_posts()) : the_post();
-    $page=get_post();
+    $record=get_post();
     chacha_breadcrumb(get_the_title());
     chacha_intro(get_the_title());
     if (post_password_required() || !function_exists('chacha_meta')) {
@@ -10,14 +10,14 @@ while (have_posts()) : the_post();
     }
     if (has_post_thumbnail()) the_post_thumbnail('large',['class'=>'entry-image']);
     the_content();
-    $type=chacha_meta($page,'page_key','');
+    $type=chacha_meta($record,'page_key','');
     if ($type==='perspectives') {
         chacha_audiences();
     } elseif ($type==='questions') {
         echo '<div class="collection-search"><label for="question-filter">Filter questions</label><input type="search" id="question-filter" data-question-filter placeholder="Try trust or family"><p role="status"></p></div>';
         chacha_questions(get_posts(['post_type'=>'chacha_concern','numberposts'=>-1,'has_password'=>false,'orderby'=>'title','order'=>'ASC']));
     } elseif ($type==='journal') {
-        $featured=chacha_visible(chacha_meta($page,'featured'),'chacha_resource');
+        $featured=chacha_visible(chacha_meta($record,'featured'),'chacha_resource');
         chacha_cards($featured,'Featured essays');
         $shown=wp_list_pluck($featured,'ID');
         $essays=array_filter(chacha_collection('chacha_resource','chacha_format','journal'),static fn($post)=>!in_array($post->ID,$shown,true));
