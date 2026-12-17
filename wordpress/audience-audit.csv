@@ -1,0 +1,127 @@
+﻿Stable ID,Title,Decision,Editorial purpose,WordPress slug
+world:distance,Why don’t my children talk to me?,Revised,Contact choices and parental listening,distance
+world:hurt,Why do my parents hurt me?,Revised,Acknowledgment and what remains possible,hurt
+world:healing,How do we begin healing as a family?,Revised,Willingness and safe alternatives,healing
+world:control,Am I controlling my children too much?,Revised,Age-appropriate guidance,control
+world:difficult,How do I start a difficult conversation?,Retained,Provide a clear visitor route or collection,difficult
+world:understand,Why don’t my parents understand me?,Revised,Options after repeated dismissal,understand
+world:expectations,How do I stop living to please my parents?,Revised,Family duties and practical choice,expectations
+world:apology,How do I apologise to my child?,Retained,Provide a clear visitor route or collection,apology
+world:trust,How can I rebuild trust?,Revised,Observable changes after a conversation,trust
+world:patterns,How do we stop repeating family patterns?,Retained,Provide a clear visitor route or collection,patterns
+world:boundaries,How do I set healthy boundaries?,Retained,Provide a clear visitor route or collection,boundaries
+world:adult-pushback,How do I hold a boundary when my parents push back?,Retained,Provide a clear visitor route or collection,adult-pushback
+world:adult-contact,How much contact with my parents feels right for me?,Retained,Provide a clear visitor route or collection,adult-contact
+world:father-listen,How can I listen when my child tells me I hurt them?,Retained,Provide a clear visitor route or collection,father-listen
+world:father-advice,How do I offer advice without taking over?,Retained,Provide a clear visitor route or collection,father-advice
+world:mother-space,How do I stay close when my child wants more space?,Retained,Provide a clear visitor route or collection,mother-space
+world:mother-mediator,How do I stop being the go-between in family conflicts?,Revised,"Mother agency, privacy and safety",mother-mediator
+world:couple-argument,How do we stop having the same argument?,Retained,Provide a clear visitor route or collection,couple-argument
+world:couple-family,How do we handle pressure from our families as a couple?,Retained,Provide a clear visitor route or collection,couple-family
+resource:distance/parent-reflection,The parent I thought I was,Retained,Private reflection about a concrete experience,parent-reflection
+resource:distance/understanding-silence,What does their silence bring up in me?,Retained,Private reflection about a concrete experience,understanding-silence
+resource:distance/parent-perspective,The parent’s world,Retained,A different vantage point on the same experience,parent-perspective
+resource:distance/child-perspective,The adult child’s world,Retained,A different vantage point on the same experience,child-perspective
+resource:distance/reaching-out,Should I reach out to my adult child?,Retained,Guidance for an observable next step,reaching-out
+resource:distance/finding-words,An invitation they can decline,Retained,Adaptable words for a particular situation,finding-words
+resource:distance/emotional-safety,What makes it easier to speak honestly?,Retained,Context and limitations of the evidence,emotional-safety
+resource:distance/intention-impact,When care feels like pressure,Retained,Context and limitations of the evidence,intention-impact
+resource:distance/estrangement,Why distance has more than one story,Retained,Context and limitations of the evidence,estrangement
+resource:hurt/name-the-harm,When your parent may never acknowledge what hurt you,Revised,Acknowledgment and what remains possible,name-the-harm
+resource:hurt/own-account,What would I tell a friend?,Retained,Private reflection about a concrete experience,own-account
+resource:hurt/name-the-impact,Naming impact in one sentence,Retained,Adaptable words for a particular situation,name-the-impact
+resource:healing/readiness,Is our family ready to talk?,Retained,Private reflection about a concrete experience,readiness
+resource:healing/small-repair,The first repair you can make,Retained,Guidance for an observable next step,small-repair
+resource:healing/different-timelines,"Forgiveness, reconciliation and boundaries",Revised,Willingness and safe alternatives,different-timelines
+resource:control/guidance-or-control,How to guide your child without controlling them,Revised,Age-appropriate guidance,guidance-or-control
+resource:control/behind-the-urgency,What am I afraid will happen?,Retained,Private reflection about a concrete experience,behind-the-urgency
+resource:control/guidance-research,Behaviour limits and emotional pressure,Retained,Context and limitations of the evidence,guidance-research
+resource:difficult/opening-lines,Finding an opening that leaves room to answer,Retained,Adaptable words for a particular situation,opening-lines
+resource:difficult/prepare-the-talk,Plan a difficult conversation,Retained,Guidance for an observable next step,prepare-the-talk
+resource:understand/advice-and-listening,When advice is an attempt to care,Retained,A different vantage point on the same experience,advice-and-listening
+resource:understand/being-heard,How to talk to a parent who rarely listens,Revised,Options after repeated dismissal,being-heard
+resource:expectations/chosen-or-inherited,Whose reasons am I using?,Retained,Private reflection about a concrete experience,chosen-or-inherited
+resource:expectations/small-experiment,Helping your family without losing yourself,Revised,Family duties and practical choice,small-experiment
+resource:expectations/self-directed-choice,Can a choice be mine and still honour my family?,Retained,Context and limitations of the evidence,self-directed-choice
+resource:apology/meaningful-apology,I think I hurt my child. Where do I begin?,Revised,Own the action and work on the change,meaningful-apology
+resource:apology/say-sorry,An apology without the “but”,Retained,Adaptable words for a particular situation,say-sorry
+resource:apology/apology-research,What apology experiments can tell us,Retained,Context and limitations of the evidence,apology-research
+resource:trust/small-commitments,What happens after the first honest conversation?,Revised,Observable changes after a conversation,small-commitments
+resource:trust/two-speeds,"One person sees effort, the other sees a pattern",Retained,A different vantage point on the same experience,two-speeds
+resource:trust/trust-research,"After a promise, what does behaviour show?",Retained,Context and limitations of the evidence,trust-research
+resource:patterns/map-a-pattern,"The pattern, one moment at a time",Retained,Private reflection about a concrete experience,map-a-pattern
+resource:patterns/interrupt-the-pattern,Ask for a different way through,Retained,Adaptable words for a particular situation,interrupt-the-pattern
+resource:patterns/try-a-replacement,Change one move in the sequence,Retained,Guidance for an observable next step,try-a-replacement
+resource:boundaries/communicate-a-limit,A boundary you can actually keep,Retained,Guidance for an observable next step,communicate-a-limit
+resource:boundaries/boundary-phrases,"Phrases for calls, visits and private topics",Retained,Adaptable words for a particular situation,boundary-phrases
+resource:boundaries/guilt-and-limits,When a reasonable limit feels unkind,Retained,Private reflection about a concrete experience,guilt-and-limits
+resource:adult-pushback/keep-a-limit,Keep one limit you have already set,Retained,Guidance for an observable next step,keep-a-limit
+resource:adult-pushback/respond-to-pushback,Respond when they ask you to explain again,Revised,Respond to guilt and practical dependence,respond-to-pushback
+resource:adult-contact/choose-contact,Try a form of contact you can choose,Retained,Guidance for an observable next step,choose-contact
+resource:adult-contact/ask-for-space,Ask for space or a shorter visit,Retained,Adaptable words for a particular situation,ask-for-space
+resource:father-listen/hear-it-out,How to listen when your child says you hurt them,Revised,Stay with the child’s account before explaining,hear-it-out
+resource:father-listen/hear-the-impact,Stay in the conversation when memories differ,Retained,Adaptable words for a particular situation,hear-the-impact
+resource:father-advice/offer-advice-once,Ask before stepping in,Retained,Guidance for an observable next step,offer-advice-once
+resource:father-advice/offer-options,Ask whether advice is welcome,Retained,Adaptable words for a particular situation,offer-options
+resource:mother-space/agree-on-contact,Offer a way to stay in touch that they can decline,Retained,Guidance for an observable next step,agree-on-contact
+resource:mother-space/ask-what-fits,Talk about a new rhythm for staying in touch,Retained,Adaptable words for a particular situation,ask-what-fits
+resource:mother-mediator/step-out,When you’re worried about how your children are being treated,Revised,"Mother agency, privacy and safety",step-out
+resource:mother-mediator/decline-to-carry-it,Say you will listen without passing on the message,Retained,Adaptable words for a particular situation,decline-to-carry-it
+resource:couple-argument/plan-a-pause,Agree on a pause before the next argument,Retained,Guidance for an observable next step,plan-a-pause
+resource:couple-argument/pause-then-return,Ask for a pause and offer a time to return,Retained,Adaptable words for a particular situation,pause-then-return
+resource:couple-family/shared-decision,Agree what you can offer before replying,Retained,Guidance for an observable next step,shared-decision
+resource:couple-family/answer-family-pressure,Respond to a family request together,Retained,Adaptable words for a particular situation,answer-family-pressure
+essay:what-we-owe-each-other,What we owe each other after we grow up,Retained,Independent editorial reading,what-we-owe-each-other
+essay:family-room-for-privacy,How much of your life belongs to the family?,Retained,Independent editorial reading,family-room-for-privacy
+essay:good-news-without-a-lesson,Good news deserves a moment of its own,Retained,Independent editorial reading,good-news-without-a-lesson
+essay:pruning-and-tending,What care looks like when a child is growing up,Retained,Independent editorial reading,pruning-and-tending
+essay:the-job-he-left,When your idea of success changes,Retained,Independent editorial reading,the-job-he-left
+essay:when-second-felt-like-failure,When second place feels like failure,Retained,Independent editorial reading,when-second-felt-like-failure
+essay:ordinary-work-of-closeness,Who does the ordinary work of staying close?,Retained,Independent editorial reading,ordinary-work-of-closeness
+essay:beyond-the-word-anger,When anger gets the first word,Retained,Independent editorial reading,beyond-the-word-anger
+essay:what-gratitude-can-carry,What gratitude can carry,Retained,Independent editorial reading,what-gratitude-can-carry
+essay:around-the-mountain,When the answer you want may never come,Retained,Independent editorial reading,around-the-mountain
+essay:what-providing-cost,Talking about the pressure of providing,Retained,Independent editorial reading,what-providing-cost
+episode:silence,Why Children Stop Talking to Their Fathers,Retained,Keep the conversation available,silence
+episode:hurt,Why Parents Hurt the Children They Love,Retained,Keep the conversation available,hurt
+episode:healing,Healing Begins With the Truth,Retained,Keep the conversation available,healing
+episode:control,When Love Becomes Control,Retained,Keep the conversation available,control
+episode:avoid,How to Have the Conversation Your Family Keeps Avoiding,Retained,Keep the conversation available,avoid
+episode:fear,What We Don’t Understand About Raising Children,Retained,Keep the conversation available,fear
+episode:start-over,I Quit My Job to Start Over,Retained,Keep the conversation available,start-over
+worksheet:distance,Reaching out without pressure,Retained,A focused printable exercise,worksheet-distance
+worksheet:hurt,Name the hurt and what you need now,Retained,A focused printable exercise,worksheet-hurt
+worksheet:healing,Check readiness for a family conversation,Retained,A focused printable exercise,worksheet-healing
+worksheet:control,Guide your child without taking over,Revised,Age-appropriate guidance,worksheet-control
+worksheet:difficult,Plan a conversation about one thing,Retained,A focused printable exercise,worksheet-difficult
+worksheet:understand,Ask for the listening you need,Retained,A focused printable exercise,worksheet-understand
+worksheet:expectations,Help your family within your limits,Revised,Family duties and practical choice,worksheet-expectations
+worksheet:apology,An apology you can follow through on,Retained,A focused printable exercise,worksheet-apology
+worksheet:trust,Review one promise after the conversation,Revised,Observable changes after a conversation,worksheet-trust
+worksheet:patterns,Map a family pattern and try one change,Retained,A focused printable exercise,worksheet-patterns
+worksheet:boundaries,Name a boundary you can keep,Retained,A focused printable exercise,worksheet-boundaries
+worksheet:adult-pushback,When someone asks you to explain your limit again,Retained,A focused printable exercise,worksheet-adult-pushback
+worksheet:adult-contact,Decide what kind of contact fits,Retained,A focused printable exercise,worksheet-adult-contact
+worksheet:father-listen,Listen when your child says you hurt them,Retained,A focused printable exercise,worksheet-father-listen
+worksheet:father-advice,Offer advice they can decline,Retained,A focused printable exercise,worksheet-father-advice
+worksheet:mother-space,Agree on a new rhythm for contact,Retained,A focused printable exercise,worksheet-mother-space
+worksheet:mother-mediator,Step out of the middle,Retained,A focused printable exercise,worksheet-mother-mediator
+worksheet:couple-argument,Plan a pause in a recurring argument,Retained,A focused printable exercise,worksheet-couple-argument
+worksheet:couple-family,Answer a family request together,Retained,A focused printable exercise,worksheet-couple-family
+workbook:distance,Should I reach out?,Retained,A longer printable companion,workbook-distance
+workbook:difficult,Before a difficult conversation,Retained,A longer printable companion,workbook-difficult
+workbook:when-they-will-not-listen,When your parent will not listen,Revised,A longer printable companion,workbook-when-they-will-not-listen
+workbook:first-honest-conversation,The first honest family conversation,Revised,A longer printable companion,workbook-first-honest-conversation
+workbook:listen-without-defending,Listening without defending yourself,Revised,A longer printable companion,workbook-listen-without-defending
+workbook:apologise-to-your-child,Learning to apologise to your child,Revised,A longer printable companion,workbook-apologise-to-your-child
+page:home,Every family has a story. Some conversations can change it.,Retained,Provide a clear visitor route or collection,home
+page:questions,Explore by question,Retained,Provide a clear visitor route or collection,questions
+page:perspectives,Start here,Retained,Provide a clear visitor route or collection,perspectives
+page:conversations,Conversations,Retained,Provide a clear visitor route or collection,conversations
+page:journal,Journal,Curation updated,Provide a clear visitor route or collection,journal
+page:resources,Resources,Retained,Provide a clear visitor route or collection,resources
+page:series,Editorial series,Retained,Provide a clear visitor route or collection,series
+page:our-story,Our story,Retained,Provide a clear visitor route or collection,our-story
+page:get-involved,Get involved,Retained,Provide a clear visitor route or collection,get-involved
+resource:healing/after-a-parent-dies,When a parent dies before you could talk,Added,Private reflection about a concrete experience,after-a-parent-dies
+essay:honour-and-boundaries,What does it mean to honour a parent?,Added,Independent editorial reading,honour-and-boundaries
