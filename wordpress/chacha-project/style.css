@@ -1,0 +1,43 @@
+/*
+Theme Name: The Chacha Project
+Description: An editorial WordPress theme for The Chacha Project.
+Version: 0.2.0
+Requires at least: 6.6
+Requires PHP: 8.1
+Text Domain: chacha-project
+*/
+
+.site-nav .wp-nav-menu { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 1.2rem; list-style:none; padding:0; margin:0; }
+.site-nav .current-menu-item > a { text-decoration:underline; text-underline-offset:.3em; }
+.site-nav form { margin:0; }
+main > article .reading-body { margin-top:1.75rem; }
+.card-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1.2rem; }
+.card-list .editorial-card { min-width:0; }
+.topic-tiles { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:0 2rem; }
+.topic-tiles li { border-bottom:1px solid #dad4c5; padding:1rem 0; }
+.topic-tiles a { display:block; font-family:Georgia,serif; font-size:clamp(1.2rem,2.4vw,1.65rem); }
+.topic-tiles span { display:block; }
+.page-jumps ul,.filter-links { display:flex; flex-wrap:wrap; gap:.5rem 1rem; padding:0; margin:0; list-style:none; }
+.page-jumps { margin:1.25rem 0 2rem; max-width:55rem; }
+.featured-first { padding:1.25rem 1.5rem; border-left:3px solid #a48461; background:#efebe0; max-width:50rem; }
+.featured-first p:last-child,.featured-first h2 { margin-bottom:0; }
+.video-wrap { width:100%; max-width:54rem; aspect-ratio:16/9; }
+.video-wrap iframe { display:block; border:0; width:100%; height:100%; }
+.activity [hidden] { display:none; }
+.results-title { margin-top:1.5rem; }
+.search-form { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.search-form input[type=search] { padding:.5rem; min-width:0; }
+.search-form button { padding:.5rem .8rem; }
+.collection-search { margin:1.5rem 0; }
+.source-notes li a,.download-list li a { overflow-wrap:anywhere; }
+.reading-body .decision-panel { margin-bottom:2rem; }
+.destination-highlight { outline:2px solid #a48461; outline-offset:.28rem; background-color:#f1e6d2; }
+[id] { scroll-margin-top:6rem; }
+.entry-image { width:100%; height:auto; max-height:32rem; object-fit:cover; }
+.proof-label { text-transform:uppercase; letter-spacing:.08em; font:600 .75rem/1.2 system-ui,sans-serif; }
+.site-footer { padding:2rem clamp(1rem,5vw,4rem); }
+@media (max-width:700px) {
+  .site-nav .wp-nav-menu { width:100%; justify-content:flex-start; gap:.55rem 1rem; }
+  .site-nav { row-gap:.7rem; }
+  [id] { scroll-margin-top:2rem; }
+}
