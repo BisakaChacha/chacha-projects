@@ -8,6 +8,8 @@
 
 ## Inventory
 
+The [item-by-item inventory](inventory.csv) lists all 124 canonical records, their stable identifiers, classifications, review status and associated files.
+
 | Content | Count | Purpose |
 | --- | ---: | --- |
 | Concern hubs | 19 | Recognise a problem, decide what is possible, and choose a guide or a different perspective |

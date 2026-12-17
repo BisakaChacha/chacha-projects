@@ -172,4 +172,15 @@ const audienceCatalog = Object.fromEntries(audiences.map(a=>[a.id,{
 }]));
 const navigation = ['perspectives','questions','conversations','journal','resources','our-story','get-involved'];
 fs.writeFileSync(path.join(seed,'catalog.json'),JSON.stringify({terms,records,navigation,audiences:audienceCatalog},null,2)+'\n');
+const csvLine = fields => fields.map(field => '"' + String(field ?? '').replaceAll('"','""') + '"').join(',');
+const inventory = [csvLine(['Type','Title','Slug','Stable ID','Format','Concerns','Audiences','Series','Editorial status','Download files'])];
+for (const record of records) {
+  const labels = taxonomy => (record.terms?.[taxonomy] || []).map(slug => terms[taxonomy][slug].name).join(' | ');
+  inventory.push(csvLine([
+    record.type,record.title,record.slug,record.key,labels('chacha_format'),labels('chacha_topic'),
+    labels('chacha_perspective'),labels('chacha_series'),record.origin || 'Imported review copy',
+    (record.downloads || []).join(' | ')
+  ]));
+}
+fs.writeFileSync(path.join(__dirname,'inventory.csv'),'\uFEFF'+inventory.join('\r\n')+'\r\n');
 console.log('Catalog created with '+records.length+' records and '+Object.keys(audienceCatalog).length+' audiences.');
