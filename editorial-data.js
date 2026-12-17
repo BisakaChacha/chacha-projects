@@ -49,15 +49,15 @@ const editorialWorlds = [
           'One adult child might welcome an invitation to talk. Another might need contact to stop entirely. Their own words, if they choose to share them, tell us more than any example can.'
         ], { image: 'adult.jpg', quote: 'I don’t want to keep losing myself every time I go home.' })),
       section('practical', 'Taking a different step',
-        resource('reaching-out', 'Reaching out without reaching for control', 'Make room for contact without demanding reconciliation.', [
-          'If your child has asked for no contact, respect that limit. A birthday, family event or message passed through a sibling can still be contact. If an invitation is welcome, keep it small enough to decline.'
+        resource('reaching-out', 'Should I reach out to my adult child?', 'Decide whether to send a message, follow through on a change, or give your child space.', [
+          'Read the last message or recall the last conversation before writing anything. Your child may have named a behaviour they want to stop, asked for space, or continued to welcome ordinary contact. Those situations call for different decisions.',
+          'If they have asked for no contact, treat that as your answer for now. Avoid unannounced visits, gifts that expect a reply, or asking other relatives to speak for you. If you have sent multiple messages without a response, give the conversation room rather than sending another draft immediately.',
+          'If contact is welcome, choose what you can offer without needing a reply. Imagine the message being read in the middle of their working day. A specific acknowledgement and a small invitation are easier to take in than a long account of everything you have been feeling.'
         ], { steps: [
-          ['Check your motive', 'Notice whether you want to understand them or mainly want relief from the uncertainty. Take the need for relief to someone else.'],
-          ['Take their boundary seriously', 'Use a channel they have welcomed. If they have asked for space, wait for them to reopen it.'],
-          ['Acknowledge what you may have missed', 'If you know a specific thing you did, name it. If you do not, acknowledge that your account is incomplete.'],
-          ['Make one invitation', 'Offer to listen and give them a clear way to say no. Avoid a deadline or a second message asking if they saw the first.'],
-          ['Listen before responding', 'If they speak, try to reflect what you heard in their words before offering your own memory.'],
-          ['Give it time', 'Their response, including silence, is theirs to choose. Let your behaviour communicate the respect you offered in the message.']
+          ['Write a sentence about the purpose of reaching out', 'If the aim is to get instant reassurance, discuss that feeling with a trusted friend first. If you have an acknowledgement to make, identify exactly what you are taking responsibility for.'],
+          ['Decide what you can change without them', 'You can stop discussing their private life with relatives or stop asking one question they have asked you to drop. Do the change whether you send a message or not.'],
+          ['If welcome, use a familiar channel', 'Send a short invitation with no deadline. If you are asking a question, make sure they can decline it without having to explain.'],
+          ['Plan for several responses', 'If they reply briefly, match their pace. If they name hurt, reflect what you heard before explaining. If there is no reply or they say no, stop. Take your feelings about that response somewhere else.']
         ], takeaway: 'Respecting a decision to stay apart can itself be an important change.' })),
       section('starter', 'Finding the words',
         resource('finding-words', 'An invitation they can decline', 'Find language for reaching out, hearing hurt or giving space.', [
@@ -163,9 +163,16 @@ const editorialWorlds = [
           'If questions arrive just as someone is leaving for work or getting the children to bed, even a gentle opening can feel like pressure. Ask for a time you can both set aside.'
         ], { scenarios: [['Ask for a time', 'We need to talk right now.', 'Could we set aside fifteen minutes this weekend to talk about the visit? Today is fine too if you have time.'], ['Bring up a concern', 'You don’t care what I think.', 'When the date changed and I heard about it afterwards, I felt left out. Can we talk about how we choose dates next time?'], ['Pause with a plan', 'Forget it. You never listen.', 'I’m getting upset and I want to hear you properly. Can we take a break and agree when to come back to this?']] })),
       section('practical', 'Prepare the conversation',
-        resource('prepare-the-talk', 'A plan for a fifteen-minute talk', 'Make a specific request and agree how to pause.', [
-          'Write one sentence about the change you hope for. If it contains several issues, choose one you could discuss without starting from the whole family history.'
-        ], { steps: [['Choose a time and place', 'Check that you can both speak freely and leave easily.'], ['Prepare an example and a request', 'Describe one specific event and one next step.'], ['Make room for the answer', 'Ask how they saw it. Agree how to pause or end the discussion if either person needs a break.']] })),
+        resource('prepare-the-talk', 'Plan a difficult conversation', 'Decide whether to speak now, what to ask for, and what you’ll do if the conversation is shut down.', [
+          'Start by writing what you want in a sentence. Being heard about a specific event is a different aim from changing a shared arrangement. If the sentence contains several issues, choose one for this conversation.',
+          'Ask what happened the last time you raised something difficult. If there was intimidation, monitoring, or retaliation, or if housing or financial support could be threatened, give yourself time to make a private plan. You can speak to someone you trust or seek individual support without confronting the other person.',
+          'Consider your options before choosing a time. A call can be easier to end than a visit. A private draft can help you decide what you feel ready to share. Written contact is only an option if you can live with it being forwarded or kept.'
+        ], { steps: [
+          ['Choose a small aim and ask for time', 'Ask whether they have a few minutes to discuss the specific subject. Give them room to decline or suggest another time.'],
+          ['Prepare one example and one request', 'Describe what happened, how it affected you, and what you are asking for now. End with a real question or a clear request, then leave room for an answer.'],
+          ['Prepare for a refusal', 'If they deny the event or change the subject, say once what you came to discuss. If the exchange becomes hurtful or keeps circling, end it in the way you planned.'],
+          ['Take stock afterwards', 'Write what actually happened, what you learned, and whether another conversation would help. Ask a trusted person for space to decompress if you need it.']
+        ] })),
       video('A conversation about the one you are avoiding')
     ]
   },

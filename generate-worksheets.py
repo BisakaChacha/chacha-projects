@@ -68,11 +68,11 @@ def create_pdf(path, world, plan, details, catalog):
     pdf = Canvas(str(path), pagesize=A4, pageCompression=1, invariant=1)
     pdf.setTitle(plan["title"])
     pdf.setAuthor("The Chacha Project")
-    pdf.setSubject("A printable worksheet from The Chacha Project and Family Therapy Podcast")
+    pdf.setSubject("A printable worksheet from The Chacha Project")
     pdf.setFillColor(SOFT)
     pdf.rect(0, HEIGHT - 84, WIDTH, 84, stroke=0, fill=1)
     draw(pdf, "The Chacha Project", "brand", HEIGHT - 29)
-    draw(pdf, "FAMILY THERAPY PODCAST WORKSHEETS", "label", HEIGHT - 54)
+    draw(pdf, "FAMILY RELATIONSHIPS · PRINTABLE WORKSHEET", "label", HEIGHT - 54)
     top = HEIGHT - 107
     top = draw(pdf, safe(world["theme"].upper()), "label", top) - 4
     top = draw(pdf, safe(plan["title"]), "title", top) - 12
@@ -91,10 +91,13 @@ def create_pdf(path, world, plan, details, catalog):
     top = draw(pdf, "WORDS YOU COULD TRY", "label", top) - 5
     top = draw(pdf, "“" + safe(plan["line"]) + "”", "quote", top) - 18
 
-    top = draw(pdf, "RELATED PODCAST EPISODE", "label", top) - 4
-    episode = catalog[details["relatedEpisode"][world["id"]]]
-    url = f"https://www.youtube.com/watch?v={episode['videoId']}"
-    top = draw(pdf, linked(url, episode["title"]), "source", top) - 3
+    episode_id = details["relatedEpisode"].get(world["id"])
+    episode_url = None
+    if episode_id:
+        episode = catalog[episode_id]
+        episode_url = f"https://www.youtube.com/watch?v={episode['videoId']}"
+        top = draw(pdf, "RELATED PODCAST EPISODE", "label", top) - 4
+        top = draw(pdf, linked(episode_url, episode["title"]), "source", top) - 3
 
     top = draw(pdf, "FURTHER READING" if "reading" in plan else "RESEARCH FOR CONTEXT", "label", top - 7) - 4
     research_title, research_url = plan.get("reading") or details["sources"][plan["research"]]
@@ -116,7 +119,7 @@ def create_pdf(path, world, plan, details, catalog):
     if plan["title"] not in " ".join(page.extract_text().split()):
         raise ValueError(f"Missing title in {path.name}")
     links = [annotation.get_object()["/A"]["/URI"] for annotation in page["/Annots"]]
-    if research_url not in links or url not in links or any("&t=" in link for link in links):
+    if research_url not in links or (episode_url and episode_url not in links) or any("&t=" in link for link in links):
         raise ValueError(f"Missing source links in {path.name}")
 
 
