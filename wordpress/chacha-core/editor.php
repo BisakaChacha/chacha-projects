@@ -161,3 +161,41 @@ add_action('save_post',static function ($id,$post) {
         update_post_meta($id,'chacha_activity',['prompts'=>$prompts,'scenarios'=>$scenarios]);
     }
 },10,2);
+
+add_action('chacha_perspective_edit_form_fields',static function ($term) {
+    wp_nonce_field('chacha_audience','chacha_audience_nonce');
+    $resources = get_posts(['post_type'=>'chacha_resource','post_status'=>'publish','numberposts'=>-1,'orderby'=>'title','order'=>'ASC']);
+    $questions = get_posts(['post_type'=>'chacha_concern','post_status'=>'publish','numberposts'=>-1,'orderby'=>'title','order'=>'ASC']);
+    $preferred = (array)get_term_meta($term->term_id,'chacha_start',true);
+    $groups = (array)get_term_meta($term->term_id,'chacha_groups',true);
+    $titles = array_keys(array_filter($groups,'is_array'));
+    echo '<tr><th scope="row">Recommended first step</th><td>';
+    chacha_select_row('chacha_audience_start','Resource',$preferred[0]??'',wp_list_pluck($resources,'post_title','ID'));
+    echo '</td></tr><tr><th scope="row">Question groups</th><td><p class="description">Choose questions in display order. Leave a heading blank to remove that group.</p>';
+    $options = wp_list_pluck($questions,'post_title','ID');
+    for ($group=0; $group<4; $group++) {
+        $title = $titles[$group]??'';
+        $ids = $groups[$title]??[];
+        printf('<fieldset style="margin:12px 0"><label>Group %d heading <input name="chacha_groups[%d][title]" value="%s"></label><p>',
+            $group+1,$group,esc_attr($title));
+        for ($position=0; $position<5; $position++) {
+            chacha_select_row("chacha_groups[{$group}][ids][]",(string)($position+1),$ids[$position]??'',$options);
+        }
+        echo '</p></fieldset>';
+    }
+    echo '</td></tr>';
+});
+
+add_action('edited_chacha_perspective',static function ($id) {
+    if (!current_user_can('edit_term',$id) || empty($_POST['chacha_audience_nonce'])
+        || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['chacha_audience_nonce'])),'chacha_audience')) return;
+    $start = absint($_POST['chacha_audience_start']??0);
+    update_term_meta($id,'chacha_start',get_post_type($start)==='chacha_resource'?[$start]:[]);
+    $groups = [];
+    foreach (array_slice((array)wp_unslash($_POST['chacha_groups']??[]),0,4) as $group) {
+        $title = sanitize_text_field($group['title']??'');
+        $ids = array_unique(array_map('absint',array_slice((array)($group['ids']??[]),0,5)));
+        if ($title) $groups[$title]=array_values(array_filter($ids,static fn($post_id)=>get_post_type($post_id)==='chacha_concern'));
+    }
+    update_term_meta($id,'chacha_groups',$groups);
+});

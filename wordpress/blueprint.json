@@ -1,0 +1,22 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "6.9" },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "bundled", "path": "/chacha-core.zip" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "bundled", "path": "/chacha-project.zip" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $admin = get_user_by('login', 'admin'); if ($admin) wp_set_current_user($admin->ID); $result = chacha_import_catalog(true); if (is_wp_error($result)) throw new RuntimeException($result->get_error_message()); echo wp_json_encode($result);"
+    }
+  ]
+}
